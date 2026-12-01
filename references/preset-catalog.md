@@ -37,53 +37,54 @@ Treat this arsenal as a **creative toolbox**, not a mandatory checklist: choose 
 
 ---
 
-## 2. All 36 Layouts (`shot.layout`)
+## 2. All 36 Layouts (`shot.layout`) — Grouped by Visual Silhouette!
 
-### Opening, Title, Lyric & Poetic Breathers (8)
-1. `slit-open` — Eye-slit locked on `focal[1]` → snaps open to full CG on beat.
-2. `title-card` — Spinning crest + backdrop + marquee + light sweep + Title lockup (`center` / `editorial-left` / `vertical-jp`).
-3. `lyric-interlude` — Single bold silk-ribbon / poetic phrase over spinning crest.
-4. `lyric-kinetic` — 2–4 beat-staggered kinetic MV lines (`lines: [{ text, hero }]`) flying in from alternating sides.
-5. `cinematic-strip` — Widescreen cinema band or double-lined gallery frame over blurred backdrop.
-6. **`shoji-reveal`** — Traditional Japanese washi lattice sliding doors parting on beat + optional vertical poem.
-7. **`stage-curtain`** — Ornate velvet & gold-trimmed proscenium curtains parting gracefully to unveil CG.
-8. **`ink-brush-reveal`** — Sweeping sumi-e ink-wash reveal + vertical brush phrase + crimson hanko stamp.
+> **Visual Balance Golden Rule (Avoid "Photo-Album Spam")**:
+> Anchor **55–70%+** of your PV in **Full-Bleed Cinematic** layouts so original CGs fill the 16:9 canvas edge-to-edge. Use **Framed / Photo-Card** layouts sparingly (`<= 30–35%` total, never 3+ in a row) as rhythmic punctuation or nostalgia moments!
 
-### Character, Pair & Portrait Showcases (7)
-9. `character-card` (`style: "graphic-frame"`) — Tilted framed portrait + offset shadow + spinning crest + marquee.
-10. `character-card` (`style: "feather"`) — Soft feather-melted CG + calligraphy name + ruby + `CV.`.
-11. `magazine-cover` — Glossy tilted fashion/moe magazine cover with masthead, cover name, and side callout.
-12. `duotone-pop` — Bold monochrome-duotone backdrop + vivid full-color cutout window + dual marquees.
-13. `petal-window` — Ornate circular moon-window (`shape: "circle"`) or Gothic/Taisho arch (`shape: "arch"`) + side vertical title.
-14. **`character-versus`** — Dramatic diagonal face-off splitting 2 heroines/rivals with dual accent slash & opposing names.
-15. `parallax-stage` — Panning `bgAsset` + ribbon + 1–3 transparent standing sprites with silhouette shadow & beat bob.
+### Family A: Full-Bleed Cinematic Layouts (15 — Primary Workhorses, Edge-to-Edge Artwork)
+1. `full-cg` — Clean full-frame CG hold (pair with smooth cameras like `drift-tilt`, `snap-in`, `dolly-up`, `handheld-float`, `dramatic-push`; avoid overusing `beat-pump`!).
+2. `slit-open` — Eye-slit locked on `focal[1]` → snaps open to full CG on beat.
+3. `character-card` (`style: "feather"`, **default**) — Seamless feather-melted full-bleed CG + calligraphy name + ruby + `CV.`.
+4. `character-versus` — Dramatic diagonal face-off splitting 2 heroines/rivals edge-to-edge with opposing names.
+5. `split-diptych` — 2-panel full-bleed split (`vertical` / `horizontal` / `diagonal`).
+6. `split-triptych` — 3-column full-bleed staggered reveal.
+7. `split-mosaic` — Golden-ratio asymmetric 1-hero + 2-detail full-bleed modern grid.
+8. `manga-panels` — Dynamic diagonal 3-panel comic/manga cuts with crisp white gutters.
+9. `beat-quad` — 4-panel full-bleed grid popping in on beats 1–2–3–4.
+10. `parallax-stage` — Clean panning `bgAsset` + transparent standing sprites with smooth horizontal parallax depth (no goofy bouncing!).
+11. `shoji-reveal` — Traditional Japanese washi lattice sliding doors parting on beat to reveal full-bleed CG.
+12. `stage-curtain` — Ornate velvet & gold-trimmed proscenium curtains parting gracefully to unveil full-bleed CG.
+13. `ink-brush-reveal` — Sweeping sumi-e ink-wash reveal + vertical brush phrase + crimson hanko stamp.
+14. `viewfinder-memory` — 35mm analog camera focus-rack (blur → crisp lock) + shutter flash snap + date caption.
+15. `montage-flash` — Rapid beat-synced chorus burst (4–8 full-bleed cuts).
 
-### Multi-CG Graphic Motion & Split-Screen Stages (11)
-16. `collage-stage` — 2–3 tilted framed CGs flying in staggered over animated backdrop.
-17. `ribbon-cross` — X-crossing dual-color ribbons cradling main tilted CG + 2 corner inset cards.
-18. `filmstrip-scroll` — 3–6 framed CGs scrolling continuously along a horizontal filmstrip reel with opposing parallax.
-19. `gallery-carousel` — 3-card pseudo-3D depth arc smoothly gliding center focus from card 1 → 2 → 3.
-20. `film-contact-wall` — Tilted 3×2 drifting 6-CG contact wall with beat-pulsing spotlight tile.
-21. `split-diptych` — 2-panel split (`vertical` / `horizontal` / `diagonal`) with staggered slide-in.
-22. `split-triptych` — 3-column staggered reveal.
-23. **`split-mosaic`** — Golden-ratio asymmetric 1-hero + 2-stacked-detail modern motion graphics grid.
-24. **`manga-panels`** — Dynamic diagonal 3-panel manga/comic cuts with crisp white gutters snapping in on beat.
-25. `beat-quad` — 4-panel grid popping in strictly on beats 1–2–3–4.
-26. **`floating-cards-3d`** — 3–5 framed memory CG cards fanned in pseudo-3D perspective with gentle floating depth parallax.
+### Family B: Aperture & Symbolic Motif Layouts (6 — Great for Section Turns & Mood Peaks)
+16. `stained-glass` — 3–5 cathedral lancet stained-glass panes with gold/lead mullions.
+17. `petal-window` — Circular moon-window (`shape: "circle"`) or Gothic/Taisho arch (`shape: "arch"`) + vertical side title.
+18. `clockwork-reveal` — Spinning Roman-numeral clockface + counter-rotating gears + expanding circular aperture.
+19. `kaleidoscope-prism` — Rotating faceted hexagonal prism aperture + orbiting translucent mirrored shards.
+20. `vinyl-record` — Spinning LP disc with circular CG center label + track/title display over musical staves.
+21. `cinematic-strip` — Widescreen cinema band (`style: "band"`) or gallery frame (`style: "frame"`) over blurred backdrop.
 
-### Iconic Visual Motifs, Nostalgia & SD Chibi Stages (7)
-27. `clockwork-reveal` — Spinning Roman-numeral clockface + counter-rotating gears + moving hands + expanding aperture.
-28. **`stained-glass`** — 3–5 cathedral lancet stained-glass panes with gold/lead mullions + luminous staggered reveal.
-29. **`kaleidoscope-prism`** — Rotating faceted hexagonal prism aperture + orbiting translucent mirrored shards.
-30. **`letter-envelope`** — Ruled vintage stationery letter + tucked Polaroid CG + crimson wax seal + epigraph.
-31. **`vinyl-record`** — Spinning LP disc with circular CG center label + track/title display over musical staves.
-32. **`viewfinder-memory`** — 35mm analog camera viewfinder focus-rack (blur → crisp lock) + shutter flash snap + date caption.
-33. `polaroid-scatter` — 1–3 tilted vintage Polaroid prints dropping in over blurred backdrop.
-34. `sd-parade` — Rhythmic hopping SD chibis (`shape: "circle" | "rounded" | "raw"`) over sunburst + crest + marquee.
+### Family C: Framed / Photo-Card Layouts (11 — Use Sparingly, `<= 35%` Total & Never 3+ Consecutive!)
+22. `character-card` (`style: "graphic-frame"`) — Tilted framed portrait + offset shadow + spinning crest + marquee.
+23. `magazine-cover` — Glossy tilted magazine cover (ALWAYS write work-specific masthead/tagline—never copy placeholder strings!).
+24. `duotone-pop` — Bold monochrome-duotone backdrop + vivid full-color cutout window + dual marquees.
+25. `collage-stage` — 2–3 tilted framed CGs flying in staggered over animated backdrop.
+26. `ribbon-cross` — X-crossing dual-color ribbons cradling main tilted CG + 2 corner inset cards.
+27. `filmstrip-scroll` — 3–6 framed CGs scrolling continuously along a horizontal filmstrip reel.
+28. `gallery-carousel` — 3-card pseudo-3D depth arc smoothly gliding center focus from card 1 → 2 → 3.
+29. `film-contact-wall` — Tilted 3×2 drifting 6-CG contact wall with spotlight tile.
+30. `floating-cards-3d` — 3–5 framed memory CG cards fanned in pseudo-3D perspective.
+31. `polaroid-scatter` — 1–3 tilted vintage Polaroid prints dropping in over blurred backdrop.
+32. `letter-envelope` — Ruled vintage stationery letter + tucked Polaroid CG + crimson wax seal + epigraph.
 
-### Climax, Burst & Ending (2)
-35. `montage-flash` — Rapid beat-synced chorus burst (4–8 cuts at 300–500ms each).
-36. `full-cg` — Clean full-frame hold (pair with any of the 16 `camera.preset` motions!) & `ed-credits` — Left matted CG slideshow + right scrolling Cast/Staff credits. *(36 total distinct layout keys!)*
+### Family D: Typography, Chibi & Credits Stages (4)
+33. `title-card` — Spinning crest + backdrop + marquee + light sweep + Title lockup (`center` / `editorial-left` / `vertical-jp`). Avoid putting two title cards back-to-back!
+34. `lyric-interlude` — Single bold silk-ribbon / poetic phrase over spinning crest.
+35. `lyric-kinetic` — 2–4 beat-staggered kinetic MV lines (`lines: [{ text, hero }]`) flying in from alternating sides.
+36. `sd-parade` — Playful hopping SD chibis (`shape: "circle" | "rounded" | "raw"`) & `ed-credits` — Left matted CG slideshow + right scrolling Cast/Staff credits. *(36 distinct layout keys total!)*
 
 ---
 

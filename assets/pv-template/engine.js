@@ -454,16 +454,16 @@
     `;
   }
 
-  function updateGraphicBackdrop(container, progress, timeMs) {
+  function updateGraphicBackdrop(container, progress, timeMs, enablePulse = false) {
     const tSec = timeMs / 1000;
-    const pulse = beatEnergy(timeMs);
+    const pulse = enablePulse ? beatEnergy(timeMs) : 0;
     const patEl = container.querySelector('[data-role="gfx-pat"]');
     if (patEl) {
       const pat = patEl.dataset.pat;
       if (pat === "sunburst") {
-        patEl.style.transform = `rotate(${(tSec * 12).toFixed(2)}deg) scale(${(1 + pulse * 0.02).toFixed(4)})`;
+        patEl.style.transform = `rotate(${(tSec * 10).toFixed(2)}deg) scale(${(1 + pulse * 0.015).toFixed(4)})`;
       } else {
-        const shift = (tSec * 48) % 64;
+        const shift = (tSec * 44) % 64;
         patEl.style.transform = `translate3d(${shift.toFixed(2)}px, ${(shift * 0.5).toFixed(2)}px, 0)`;
       }
     }
@@ -474,11 +474,11 @@
 
     const crest = container.querySelector('[data-role="gfx-crest"]');
     if (crest) {
-      crest.style.transform = `translate(-50%, -50%) rotate(${(tSec * 16).toFixed(2)}deg) scale(${(1 + pulse * 0.035).toFixed(4)})`;
+      crest.style.transform = `translate(-50%, -50%) rotate(${(tSec * 12).toFixed(2)}deg) scale(${(1 + pulse * 0.02).toFixed(4)})`;
     }
     const mq = container.querySelector('[data-role="gfx-marquee"]');
     if (mq) {
-      const shiftX = -((tSec * 95) % 900);
+      const shiftX = -((tSec * 88) % 900);
       mq.style.transform = `translate3d(${shiftX.toFixed(2)}px, 0, 0)`;
     }
     const glint = container.querySelector('[data-role="gfx-glint"]');
@@ -658,7 +658,7 @@
       const epigraph = card.epigraph || card.role || "";
       const useVerticalQuote = card.quoteStyle === "vertical";
       const showWatermark = card.showWatermark === true;
-      const cardStyle = card.style || (variant === "pure-moe-2010s" || variant === "urban-cyber-2010s" ? "graphic-frame" : "feather");
+      const cardStyle = card.style || "feather";
       const pat = shot.backdropPattern || (variant === "pure-moe-2010s" ? "polka" : variant === "taisho-sakura" ? "sunburst" : "stripes");
       const crestPos = leftCG ? "left:76%;top:50%;" : "left:24%;top:50%;";
 
@@ -1084,7 +1084,7 @@
       const mainEl = container.querySelector('[data-role="title-main"]');
       if (mainEl) {
         const p = ease("easeOutBack", clamp01(localMs / 680));
-        const pulse = beatEnergy(absMs) * 0.015;
+        const pulse = shot.beatPulse ? beatEnergy(absMs) * 0.014 : 0;
         mainEl.style.opacity = String(clamp01(localMs / 280));
         mainEl.style.transform = `translateY(${lerp(24, 0, p).toFixed(2)}px) scale(${(lerp(0.92, 1.0, p) + pulse).toFixed(4)})`;
       }
@@ -1118,9 +1118,9 @@
       }
       const img0 = container.querySelector('[data-panel-img="0"]');
       const img1 = container.querySelector('[data-panel-img="1"]');
-      const pump = beatEnergy(absMs) * 0.018;
-      if (img0) img0.style.transform = `translate3d(${lerp(-2.5, 2.5, progress).toFixed(2)}%, ${lerp(-2.5, 2.5, progress).toFixed(2)}%, 0) scale(${(lerp(1.13, 1.05, progress) + pump).toFixed(4)})`;
-      if (img1) img1.style.transform = `translate3d(${lerp(2.5, -2.5, progress).toFixed(2)}%, ${lerp(2.5, -2.5, progress).toFixed(2)}%, 0) scale(${(lerp(1.05, 1.13, progress) + pump).toFixed(4)})`;
+      const pump = shot.beatPulse ? beatEnergy(absMs) * 0.016 : 0;
+      if (img0) img0.style.transform = `translate3d(${lerp(-2.5, 2.5, progress).toFixed(2)}%, ${lerp(-2.5, 2.5, progress).toFixed(2)}%, 0) scale(${(lerp(1.12, 1.05, progress) + pump).toFixed(4)})`;
+      if (img1) img1.style.transform = `translate3d(${lerp(2.5, -2.5, progress).toFixed(2)}%, ${lerp(2.5, -2.5, progress).toFixed(2)}%, 0) scale(${(lerp(1.05, 1.12, progress) + pump).toFixed(4)})`;
     } else if (layout === "split-triptych") {
       const stagger = shot.staggerMs ?? 220;
       for (let i = 0; i < 3; i++) {
@@ -1131,7 +1131,7 @@
           panel.style.opacity = String(clamp01((localMs - i * stagger) / 200));
           panel.style.transform = `translateY(${lerp(i % 2 === 0 ? -48 : 48, 0, pIn).toFixed(2)}px)`;
         }
-        if (img) img.style.transform = cameraTransform({ preset: "beat-pump" }, progress, absMs);
+        if (img) img.style.transform = cameraTransform(shot.camera || { from: { scale: i % 2 === 0 ? 1.1 : 1.03 }, to: { scale: i % 2 === 0 ? 1.03 : 1.1 }, easing: "linear" }, progress, absMs);
       }
     } else if (layout === "character-card") {
       updateGraphicBackdrop(container, progress, absMs);
@@ -1355,27 +1355,26 @@
     } else if (layout === "parallax-stage") {
       const bg = container.querySelector('[data-role="pstage-bg"]');
       if (bg) bg.style.transform = cameraTransform(shot.camera || { from: { scale: 1.08, x: -0.025 }, to: { scale: 1.03, x: 0.025 }, easing: "linear" }, progress);
-      updateGraphicBackdrop(container, progress, shot.startMs + localMs);
+      updateGraphicBackdrop(container, progress, shot.startMs + localMs, Boolean(shot.beatPulse));
       const actors = shot.actors || [];
-      const bpm = storyboard.meta?.audio?.bpm || 132;
-      const beatSec = 60 / bpm;
       const tSec = (shot.startMs + localMs) / 1000;
       actors.forEach((a, idx) => {
         const el = container.querySelector(`[data-pactor="${idx}"]`);
         if (!el) return;
         const inMs = a.inMs ?? idx * 240;
-        const enterP = ease("easeOutBack", clamp01((localMs - inMs) / 520));
+        const enterP = ease("easeOutCubic", clamp01((localMs - inMs) / 560));
         const enterFrom = a.enterFrom || (idx % 2 === 0 ? "left" : "right");
-        const startDx = enterFrom === "left" ? -140 : enterFrom === "right" ? 140 : 0;
-        const startDy = enterFrom === "bottom" ? 120 : 0;
+        const startDx = enterFrom === "left" ? -120 : enterFrom === "right" ? 120 : 0;
+        const startDy = enterFrom === "bottom" ? 90 : 0;
         const drift = lerp(a.driftX ?? (idx % 2 === 0 ? -24 : 24), -(a.driftX ?? (idx % 2 === 0 ? -24 : 24)), progress);
-        const bobAmp = a.bobAmp ?? 7;
-        const bob = -Math.abs(Math.sin((tSec / beatSec) * Math.PI + idx * 0.8)) * bobAmp;
-        el.style.opacity = String(clamp01((localMs - inMs) / 200));
-        el.style.transform = `translateX(-50%) translate3d(${(lerp(startDx, 0, enterP) + drift).toFixed(2)}px, ${(lerp(startDy, 0, enterP) + bob).toFixed(2)}px, 0)`;
+        // Smooth gentle parallax breathing only (no physical vertical hopping on standing sprites!)
+        const breatheAmp = a.breathePx ?? 0;
+        const breatheY = breatheAmp > 0 ? Math.sin(tSec * 1.4 + idx * 1.1) * breatheAmp : 0;
+        el.style.opacity = String(clamp01((localMs - inMs) / 220));
+        el.style.transform = `translateX(-50%) translate3d(${(lerp(startDx, 0, enterP) + drift).toFixed(2)}px, ${(lerp(startDy, 0, enterP) + breatheY).toFixed(2)}px, 0)`;
       });
     } else if (layout === "sd-parade") {
-      updateGraphicBackdrop(container, progress, shot.startMs + localMs);
+      updateGraphicBackdrop(container, progress, shot.startMs + localMs, Boolean(shot.beatPulse));
       const chibis = shot.chibis || shot.actors || [];
       const bpm = storyboard.meta?.audio?.bpm || 132;
       const beatSec = 60 / bpm;
@@ -1387,24 +1386,24 @@
         if (!el) return;
         const inMs = c.inMs ?? idx * stagger;
         const popP = ease("easeOutBack", clamp01((localMs - inMs) / 420));
-        const hopPhase = (tSec / beatSec) * Math.PI + idx * 0.9;
-        const hopY = -Math.abs(Math.sin(hopPhase)) * (c.hopPx ?? 28);
-        const tilt = Math.sin(hopPhase) * 5.5;
+        const hopPhase = (tSec / beatSec) * Math.PI * 0.5 + idx * 0.9;
+        const hopY = -Math.abs(Math.sin(hopPhase)) * (c.hopPx ?? 16);
+        const tilt = Math.sin(hopPhase) * 3.8;
         const marchX = lerp(-march, march, progress);
         el.style.opacity = String(clamp01((localMs - inMs) / 150));
-        el.style.transform = `translateX(-50%) translate3d(${marchX.toFixed(2)}px, ${(lerp(140, 0, popP) + hopY).toFixed(2)}px, 0) rotate(${tilt.toFixed(2)}deg) scale(${lerp(0.75, 1.0, popP).toFixed(4)})`;
+        el.style.transform = `translateX(-50%) translate3d(${marchX.toFixed(2)}px, ${(lerp(120, 0, popP) + hopY).toFixed(2)}px, 0) rotate(${tilt.toFixed(2)}deg) scale(${lerp(0.8, 1.0, popP).toFixed(4)})`;
       });
     } else if (layout === "magazine-cover") {
-      updateGraphicBackdrop(container, progress, absMs);
+      updateGraphicBackdrop(container, progress, absMs, Boolean(shot.beatPulse));
       const pageEl = container.querySelector('[data-role="mag-page"]');
       const img = container.querySelector('[data-role="main-img"]');
       const side = container.querySelector('[data-role="mag-side"]');
       const enter = ease("easeOutBack", clamp01(localMs / 560));
-      const tilt = lerp(-9, -3.5, enter) + Math.sin(progress * Math.PI) * 1.6;
-      const pulse = beatEnergy(absMs) * 0.015;
+      const tilt = lerp(-8, -3, enter) + Math.sin(progress * Math.PI) * 1.2;
+      const pulse = shot.beatPulse ? beatEnergy(absMs) * 0.014 : 0;
       if (pageEl) {
         pageEl.style.opacity = String(clamp01(localMs / 200));
-        pageEl.style.transform = `translate(-50%, -50%) translateY(${lerp(80, 0, enter).toFixed(2)}px) rotate(${tilt.toFixed(2)}deg) scale(${(lerp(0.84, 0.96, enter) + pulse).toFixed(4)})`;
+        pageEl.style.transform = `translate(-50%, -50%) translateY(${lerp(72, 0, enter).toFixed(2)}px) rotate(${tilt.toFixed(2)}deg) scale(${(lerp(0.86, 0.96, enter) + pulse).toFixed(4)})`;
       }
       if (img) img.style.transform = cameraTransform(shot.camera || { preset: "snap-in" }, progress, absMs);
       if (side) applyAeTextReveal(side, localMs, 200, 480, "translateY(-50%)");
@@ -1437,7 +1436,7 @@
       if (bA) bA.style.transform = `rotate(-14deg) translateX(${lerp(-180, 50, progress).toFixed(2)}px)`;
       if (bB) bB.style.transform = `rotate(14deg) translateX(${lerp(180, -50, progress).toFixed(2)}px)`;
       if (ctr) {
-        const pulse = beatEnergy(absMs) * 0.016;
+        const pulse = shot.beatPulse ? beatEnergy(absMs) * 0.014 : 0;
         ctr.style.opacity = String(clamp01(localMs / 180));
         ctr.style.transform = `translate(-50%, -50%) rotate(${lerp(-5, -1.5, e).toFixed(2)}deg) scale(${(lerp(0.84, 1.0, e) + pulse).toFixed(4)})`;
       }
@@ -1450,7 +1449,7 @@
         card.style.transform = `translateY(${lerp(i === 0 ? -50 : 50, 0, ie).toFixed(2)}px) rotate(${(i === 0 ? -6 : 5).toFixed(1)}deg) scale(${lerp(0.8, 1.0, ie).toFixed(4)})`;
       }
     } else if (layout === "film-contact-wall") {
-      updateGraphicBackdrop(container, progress, absMs);
+      updateGraphicBackdrop(container, progress, absMs, Boolean(shot.beatPulse));
       const stageEl = container.querySelector('[data-role="fcw-stage"]');
       const spotIdx = shot.spotlightIndex ?? Math.min(5, Math.floor(progress * 6));
       if (stageEl) {
@@ -1462,19 +1461,20 @@
         const tile = container.querySelector(`[data-fcw="${i}"]`);
         if (!tile) continue;
         const isSpot = i === spotIdx;
-        tile.style.transform = isSpot ? `scale(${(1.06 + beatEnergy(absMs) * 0.02).toFixed(4)})` : "scale(0.97)";
+        const pulse = shot.beatPulse ? beatEnergy(absMs) * 0.016 : 0;
+        tile.style.transform = isSpot ? `scale(${(1.06 + pulse).toFixed(4)})` : "scale(0.97)";
         tile.style.filter = isSpot ? "brightness(1.06) saturate(1.1)" : "brightness(0.76) saturate(0.72)";
         tile.style.zIndex = isSpot ? "5" : "2";
       }
     } else if (layout === "duotone-pop") {
-      updateGraphicBackdrop(container, progress, absMs);
+      updateGraphicBackdrop(container, progress, absMs, Boolean(shot.beatPulse));
       const bg = container.querySelector('[data-role="dp-bg"]');
       const win = container.querySelector('[data-role="dp-win"]');
       const img = container.querySelector('[data-role="main-img"]');
       const e = ease("easeOutExpo", clamp01(localMs / 500));
       if (bg) bg.style.transform = `scale(${lerp(1.16, 1.08, progress).toFixed(4)}) translateX(${lerp(-2, 2, progress).toFixed(2)}%)`;
       if (win) {
-        const pulse = beatEnergy(absMs) * 0.018;
+        const pulse = shot.beatPulse ? beatEnergy(absMs) * 0.015 : 0;
         win.style.opacity = String(clamp01(localMs / 180));
         win.style.transform = `translate(-50%, -50%) translateX(${lerp(-90, 0, e).toFixed(2)}px) rotate(${lerp(-3, -1, progress).toFixed(2)}deg) scale(${(lerp(0.88, 1.0, e) + pulse).toFixed(4)})`;
       }
@@ -1516,7 +1516,8 @@
         const offset = idx - focusFloat; // -1 left, 0 center, +1 right
         const cx = 960 + offset * 640;
         const dist = Math.abs(offset);
-        const scale = Math.max(0.72, 1.02 - dist * 0.22) + (dist < 0.25 ? beatEnergy(absMs) * 0.018 : 0);
+        const pulse = shot.beatPulse && dist < 0.25 ? beatEnergy(absMs) * 0.015 : 0;
+        const scale = Math.max(0.72, 1.02 - dist * 0.22) + pulse;
         const rot = offset * 6.5;
         const bright = Math.max(0.62, 1.02 - dist * 0.34);
         card.style.left = `${cx.toFixed(2)}px`;
@@ -1646,16 +1647,16 @@
           `;
         }
       } else if (type === "color-sweep") {
-        // Iconic 2-tone slanted graphic ribbon sweeping across while swapping shots at midpoint!
+        // Downbeat-locked graphic ribbon sweep: cut lands right on startMs (p=0), ribbon wipes cleanly across incoming shot!
         const accent = shot.accentColor || storyboard.meta?.palette?.accent || "#eb6d93";
         const secondary = storyboard.meta?.palette?.secondary || "#ffffff";
-        shotCurrEl.style.opacity = p >= 0.48 ? "1" : "0";
-        transitionFxEl.style.opacity = "1";
-        const x1 = lerp(-135, 115, ease("easeInOutSine", p));
-        const x2 = lerp(-155, 125, ease("easeInOutSine", clamp01(p * 1.08)));
+        shotCurrEl.style.clipPath = `polygon(0 0, ${lerp(0, 128, pe).toFixed(1)}% 0, ${lerp(-18, 110, pe).toFixed(1)}% 100%, 0 100%)`;
+        transitionFxEl.style.opacity = String((1 - Math.pow(p, 2.2)).toFixed(3));
+        const x1 = lerp(-28, 118, pe);
+        const x2 = lerp(-42, 108, pe);
         transitionFxEl.innerHTML = `
-          <div class="tfx-band" style="left:${x2.toFixed(2)}%; background:${escapeHtml(secondary)}; opacity:0.88;"></div>
-          <div class="tfx-band" style="left:${x1.toFixed(2)}%; background:${escapeHtml(accent)};"></div>
+          <div class="tfx-band" style="left:${x2.toFixed(2)}%; width:18%; background:${escapeHtml(secondary)}; opacity:0.9;"></div>
+          <div class="tfx-band" style="left:${x1.toFixed(2)}%; width:14%; background:${escapeHtml(accent)};"></div>
         `;
       } else if (type === "iris-open") {
         const r = lerp(0, 88, pe);
@@ -1678,10 +1679,11 @@
         const s = lerp(0, 125, pe);
         shotCurrEl.style.clipPath = `polygon(50% ${(50 + s * 0.72).toFixed(1)}%, ${(50 - s).toFixed(1)}% ${(50 - s * 0.12).toFixed(1)}%, ${(50 - s * 0.55).toFixed(1)}% ${(50 - s * 0.72).toFixed(1)}%, 50% ${(50 - s * 0.28).toFixed(1)}%, ${(50 + s * 0.55).toFixed(1)}% ${(50 - s * 0.72).toFixed(1)}%, ${(50 + s).toFixed(1)}% ${(50 - s * 0.12).toFixed(1)}%)`;
       } else if (type === "double-door") {
+        // Downbeat-locked: doors snap open immediately from p=0 so the visual reveal hits squarely on startMs!
         const accent = shot.accentColor || storyboard.meta?.palette?.accent || "#eb6d93";
-        shotCurrEl.style.opacity = p >= 0.35 ? "1" : "0";
+        shotCurrEl.style.opacity = "1";
         transitionFxEl.style.opacity = "1";
-        const openPct = ease("easeOutExpo", clamp01((p - 0.15) / 0.85)) * 55;
+        const openPct = pe * 56;
         transitionFxEl.innerHTML = `
           <div style="position:absolute;top:0;bottom:0;left:${(-openPct).toFixed(2)}%;width:51%;background:${escapeHtml(accent)};border-right:4px solid #fff;"></div>
           <div style="position:absolute;top:0;bottom:0;right:${(-openPct).toFixed(2)}%;width:51%;background:${escapeHtml(accent)};border-left:4px solid #fff;"></div>

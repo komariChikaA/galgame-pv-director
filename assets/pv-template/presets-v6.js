@@ -436,7 +436,7 @@
       const rb = container.querySelector('[data-role="kp-ring-b"]');
       const img = container.querySelector('[data-role="main-img"]');
       const e = h.ease("easeOutExpo", h.clamp01(localMs / 620));
-      const pulse = h.beatEnergy(absMs) * 0.024;
+      const pulse = shot.beatPulse ? h.beatEnergy(absMs) * 0.02 : 0;
       if (core) core.style.transform = `translate(-50%, -50%) scale(${(h.lerp(0.68, 1.0, e) + pulse).toFixed(4)}) rotate(${(tSec * 4).toFixed(2)}deg)`;
       if (ga) ga.style.transform = `translate(-50%, -50%) scale(${(1.16 + pulse).toFixed(4)}) rotate(${(tSec * 14).toFixed(2)}deg)`;
       if (gb) gb.style.transform = `translate(-50%, -50%) scale(${(1.24 + pulse * 0.6).toFixed(4)}) rotate(${(-tSec * 11).toFixed(2)}deg)`;
@@ -457,7 +457,7 @@
           pEl.style.opacity = String(h.clamp01((localMs - i * stagger) / 160));
           pEl.style.transform = `translate3d(${h.lerp(dirs[i][0], 0, p).toFixed(2)}px, ${h.lerp(dirs[i][1], 0, p).toFixed(2)}px, 0)`;
         }
-        if (img) img.style.transform = h.cameraTransform({ preset: "beat-pump" }, progress, absMs);
+        if (img) img.style.transform = h.cameraTransform(shot.camera || { from: { scale: i === 0 ? 1.1 : 1.04 }, to: { scale: i === 0 ? 1.03 : 1.1 }, easing: "linear" }, progress, absMs);
       }
       return true;
     }
@@ -512,7 +512,7 @@
       const il = container.querySelector('[data-role="cv-img-l"]');
       const ir = container.querySelector('[data-role="cv-img-r"]');
       const e = h.ease("easeOutExpo", h.clamp01(localMs / 460));
-      const pump = h.beatEnergy(absMs) * 0.018;
+      const pump = shot.beatPulse ? h.beatEnergy(absMs) * 0.015 : 0;
       if (hl) hl.style.transform = `translateX(${h.lerp(-120, 0, e).toFixed(2)}px)`;
       if (hr) hr.style.transform = `translateX(${h.lerp(120, 0, e).toFixed(2)}px)`;
       if (il) il.style.transform = `scale(${(h.lerp(1.14, 1.04, progress) + pump).toFixed(4)}) translateX(${h.lerp(-2, 2, progress).toFixed(2)}%)`;
@@ -597,9 +597,10 @@
       return true;
     }
     if (type === "shoji-slide") {
-      shotCurrEl.style.opacity = p >= 0.3 ? "1" : "0";
+      // Downbeat-locked: doors open immediately at p=0 so reveal hits squarely on startMs!
+      shotCurrEl.style.opacity = "1";
       transitionFxEl.style.opacity = "1";
-      const open = h.ease("easeOutExpo", h.clamp01((p - 0.12) / 0.88)) * 54;
+      const open = pe * 55;
       transitionFxEl.innerHTML = `
         <div style="position:absolute;top:0;bottom:0;left:${(-open).toFixed(2)}%;width:51%;background:#f4ead8;border-right:10px solid #3c261b;background-image:repeating-linear-gradient(to right,#3c261b 0 4px,transparent 4px 110px),repeating-linear-gradient(to bottom,#3c261b 0 4px,transparent 4px 100px);"></div>
         <div style="position:absolute;top:0;bottom:0;right:${(-open).toFixed(2)}%;width:51%;background:#f4ead8;border-left:10px solid #3c261b;background-image:repeating-linear-gradient(to right,#3c261b 0 4px,transparent 4px 110px),repeating-linear-gradient(to bottom,#3c261b 0 4px,transparent 4px 100px);"></div>
@@ -663,8 +664,9 @@
       return true;
     }
     if (type === "film-burn") {
-      shotCurrEl.style.opacity = String(h.clamp01((p - 0.25) / 0.5).toFixed(3));
-      const glow = Math.sin(p * Math.PI);
+      // Downbeat-locked: incoming shot appears immediately at p=0 under a decaying warm film-burn flare
+      shotCurrEl.style.opacity = String(h.ease("easeOutCubic", h.clamp01(p * 1.4)).toFixed(3));
+      const glow = Math.pow(1 - p, 1.35);
       transitionFxEl.style.opacity = String((glow * 0.92).toFixed(3));
       transitionFxEl.style.background = "radial-gradient(circle at 72% 28%, rgba(255,235,165,0.95) 0%, rgba(255,108,42,0.85) 38%, rgba(168,24,42,0.55) 75%, transparent 100%)";
       return true;

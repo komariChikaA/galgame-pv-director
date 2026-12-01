@@ -137,6 +137,21 @@ VALID_FILTERS = {
 }
 
 AI_SLOP_RE = re.compile(r"(//|\bSCENE\s*\d+\b|\bFILE\s*\d+\b|\bCH\.\d+\b|\bREC\b|\bMAIN HEROINE\b|\bVISUAL NOVEL OP\b)", re.IGNORECASE)
+PLACEHOLDER_RE = re.compile(r"(LOVE\s+TREND|主役登場|SPECIAL\s+ISSUE|Story of the Season|Memories of a Crimson Spring)", re.IGNORECASE)
+
+PHOTO_CARD_LAYOUTS = {
+    "collage-stage",
+    "polaroid-scatter",
+    "ribbon-cross",
+    "film-contact-wall",
+    "gallery-carousel",
+    "floating-cards-3d",
+    "magazine-cover",
+    "duotone-pop",
+    "filmstrip-scroll",
+    "letter-envelope",
+}
+CHARACTER_SHOWCASE_LAYOUTS = {"character-card", "magazine-cover", "character-versus"}
 
 
 def check_asset(project_dir: Path, rel: str | None, ctx: str, errors: list[str]) -> None:
@@ -158,6 +173,8 @@ def lint_anti_ai_text(val: str | None, ctx: str, warnings: list[str], check_all_
         return
     if AI_SLOP_RE.search(val):
         warnings.append(f"[{ctx}] AI-style UI copy detected ('{val}'). See references/anti-ai-typography.md.")
+    if PLACEHOLDER_RE.search(val):
+        warnings.append(f"[{ctx}] Verbatim template/example placeholder detected ('{val}'). Replace with work-specific copy.")
     if check_all_caps and len(val) >= 5 and re.fullmatch(r"[A-Z0-9\s\-'\.]+", val):
         warnings.append(f"[{ctx}] ALL-CAPS Latin text ('{val}') looks stiff; prefer Title Case (e.g. 'Sakurai Kokoro').")
 
@@ -261,6 +278,10 @@ def main() -> None:
         lint_anti_ai_text(st.get("ghostText"), f"{sid}.strip.ghostText", warnings)
         lint_anti_ai_text(st.get("subCaption"), f"{sid}.strip.subCaption", warnings, check_all_caps=True)
 
+        mag = s.get("magazine") or {}
+        lint_anti_ai_text(mag.get("masthead"), f"{sid}.magazine.masthead", warnings)
+        lint_anti_ai_text(mag.get("tagline"), f"{sid}.magazine.tagline", warnings)
+
         has_tl = bool(s.get("textLayers"))
         has_staff = bool(s.get("staff") and s["staff"].get("name"))
         has_lyric_overlap = isinstance(start, (int, float)) and isinstance(end, (int, float)) and any(
@@ -317,30 +338,113 @@ def main() -> None:
                     f"[craft] {wf_ratio * 100:.0f}% of transitions are white flashes; vary transitions to match the song's dynamics."
                 )
 
-    # Music Beat-Sync Diagnostics (informative report rather than rigid formula!)
+        # Anti-photo-album check: avoid turning the PV into endless white-bordered floating photo cards on wallpaper!
+        def is_photo_card(sh: dict) -> bool:
+            lay = sh.get("layout", "full-cg")
+            if lay in PHOTO_CARD_LAYOUTS:
+                return True
+            if lay == "character-card" and (sh.get("card") or {}).get("style") == "graphic-frame":
+                return True
+            return False
+
+        photo_count = sum(1 for s in shots if is_photo_card(s))
+        photo_ratio = photo_count / len(shots)
+        if photo_ratio > 0.38:
+            warnings.append(
+                f"[visual-balance] {photo_count}/{len(shots)} shots ({photo_ratio * 100:.0f}%) use framed/photo-card layouts over patterned wallpaper. "
+                "Keep framed/photo-card shots <= ~35% and anchor most of the PV in full-bleed layouts "
+                "(full-cg, split-diptych, split-mosaic, manga-panels, character-versus, character-card with feather, parallax-stage, viewfinder-memory, shoji-reveal)."
+            )
+        consec_photo = 0
+        for s in shots:
+            if is_photo_card(s):
+                consec_photo += 1
+                if consec_photo == 3:
+                    warnings.append(
+                        f"[visual-balance] 3+ consecutive framed/photo-card shots ending at '{s.get('id')}'; "
+                        "interleave full-bleed CG/split/parallax shots so the video doesn't look like a photo album."
+                    )
+            else:
+                consec_photo = 0
+
+        # Check redundant back-to-back title shots (e.g., title-card immediately followed by lyric-kinetic repeating the same title)
+        for prev_s, curr_s in zip(shots, shots[1:]):
+            if prev_s.get("layout") == "title-card" and curr_s.get("layout") in ("title-card", "lyric-kinetic", "lyric-interlude"):
+                t_prev = ((prev_s.get("titleCard") or {}).get("title") or meta.get("title") or "").strip()
+                curr_texts = [
+                    (curr_s.get("titleCard") or {}).get("title") or "",
+                    (curr_s.get("interlude") or {}).get("text") or "",
+                    " ".join(ln.get("text", "") if isinstance(ln, dict) else str(ln) for ln in (curr_s.get("lines") or [])),
+                ]
+                if t_prev and any(t_prev in ct for ct in curr_texts):
+                    warnings.append(
+                        f"[pacing] Shot '{curr_s.get('id')}' repeats the title '{t_prev}' right after title-card '{prev_s.get('id')}'; avoid double title cards."
+                    )
+
+    # Vocal-entry alignment check (prevent dropping Heroine #1 before the first sung lyric!)
+    first_vocal_ms: int | None = None
+    if lyrics:
+        first_vocal_ms = min((int(l.get("startMs", 0)) for l in lyrics if l.get("text")), default=None)
     audio_map_path = project_dir / "work" / "audio-map.json"
+    if first_vocal_ms is None and audio_map_path.exists():
+        try:
+            amap_tmp = json.loads(audio_map_path.read_text(encoding="utf-8"))
+            vs_tmp = amap_tmp.get("vocalStructure") or {}
+            if isinstance(vs_tmp.get("firstLyricMs"), (int, float)):
+                first_vocal_ms = int(vs_tmp["firstLyricMs"])
+        except Exception:
+            pass
+    if first_vocal_ms is not None and first_vocal_ms >= 3500:
+        for s in shots:
+            if s.get("layout") in CHARACTER_SHOWCASE_LAYOUTS and s.get("startMs", 0) < first_vocal_ms - 350:
+                warnings.append(
+                    f"[vocal-sync] Character showcase '{s.get('id')}' ({s.get('layout')}) starts at {s.get('startMs')}ms, "
+                    f"which is BEFORE the first sung lyric at {first_vocal_ms}ms! Reserve the instrumental intro for atmosphere, world BG, or title reveal, "
+                    "and begin main character introductions on or after the first vocal phrase."
+                )
+
+        # Check overuse of continuous beat-pumping zoom wobble
+        pump_count = sum(
+            1
+            for s in shots
+            if (s.get("camera") or {}).get("preset") == "beat-pump" or s.get("beatPulse") is True
+        )
+        if len(shots) >= 8 and pump_count / len(shots) > 0.2:
+            warnings.append(
+                f"[motion-craft] {pump_count}/{len(shots)} shots use continuous beat-pump/beatPulse zoom pulsing. "
+                "Reserve zoom pulsing for rare accents (<= 20% of shots) so the video doesn't constantly throb in and out."
+            )
+
+    # Music Beat-Sync Diagnostics (strictly full beats & strong/downbeats — never reward weird off-beats!)
     beat_summary = ""
     if audio_map_path.exists() and len(shots) >= 4:
         try:
             amap = json.loads(audio_map_path.read_text(encoding="utf-8"))
             beats = amap.get("beatsMs") or []
-            beat_iv = amap.get("beatIntervalMs") or 450.0
-            grid = sorted(set(beats + [int(round(b + beat_iv * 0.5)) for b in beats]))
-            if grid:
+            strong_beats = amap.get("strongBeatsMs") or (beats[::2] if beats else [])
+            if beats:
                 on_beat = 0
+                on_strong = 0
                 off_examples = []
                 for s in shots[1:]:
                     st_ms = s.get("startMs", 0)
-                    nearest = min(grid, key=lambda g: abs(g - st_ms))
-                    if abs(nearest - st_ms) <= 100:
+                    nearest_b = min(beats, key=lambda g: abs(g - st_ms))
+                    if abs(nearest_b - st_ms) <= 90:
                         on_beat += 1
                     else:
-                        off_examples.append(f"{s.get('id')}@{st_ms}ms(beat:{nearest}ms)")
-                pct = int(round(on_beat / max(1, len(shots) - 1) * 100))
-                beat_summary = f" | Beat-sync: {pct}% ({on_beat}/{len(shots)-1} cuts within ±100ms)"
+                        off_examples.append(f"{s.get('id')}@{st_ms}ms(beat:{nearest_b}ms)")
+                    if strong_beats:
+                        nearest_s = min(strong_beats, key=lambda g: abs(g - st_ms))
+                        if abs(nearest_s - st_ms) <= 90:
+                            on_strong += 1
+                total_cuts = max(1, len(shots) - 1)
+                pct = int(round(on_beat / total_cuts * 100))
+                spct = int(round(on_strong / total_cuts * 100))
+                beat_summary = f" | Beat-sync: {pct}% ({on_beat}/{total_cuts} full beats, {spct}% on strong/downbeats)"
                 if pct < 60:
                     warnings.append(
-                        f"[music-sync] Only {pct}% of cuts align with the beat grid (e.g. {', '.join(off_examples[:4])}). Check whether off-beat cuts are intentional."
+                        f"[music-sync] Only {pct}% of cuts align with full beats (e.g. {', '.join(off_examples[:4])}). "
+                        "Snap chorus/sabi transitions to Beat 1 (barsMs) or Beat 3 (strongBeatsMs) to avoid weird off-beat cuts."
                     )
 
             quiet_secs = [sec for sec in (amap.get("sections") or []) if sec.get("tier") == "drop-pause"]

@@ -2,7 +2,7 @@
 
 There is **no single template** for a great Galgame OP/ED. Forcing every project into the exact same "Intro → Heroine Cards → SD Parade → Sad Bridge → Montage" sequence makes videos feel stamped from a factory.
 
-Instead, **let the specific work's mood, assets, and music dictate the structure**. Treat the 24 layouts and 24 transitions in [preset-catalog.md](preset-catalog.md) as a **creative toolbox**, not a checklist you must exhaust.
+Instead, **let the specific work's mood, assets, and music dictate the structure**. Treat the 36 layouts and 36 transitions in [preset-catalog.md](preset-catalog.md) as a **creative toolbox**, not a checklist you must exhaust.
 
 ---
 
@@ -26,12 +26,23 @@ Instead, **let the specific work's mood, assets, and music dictate the structure
    - **Kuleshov Pairings**: Pair *environment → character reaction* or *quiet detail → wide reveal* so the cut itself implies story and feeling.
    - **Emotional Contrast**: Even joyful PVs feel richer when a brief calmer moment (a warm glance, a quiet sky, a slowed breath) sets up the next energetic burst.
 
-2. **Music-First Editing (Match the Song's Real Shape)**:
-   - Read `work/audio-map.json`'s `sections[]` and `hitPoints` (`CHORUS_DROP`, `SECTION_HIT`, `QUIET_BREAK`).
+2. **Music-First Editing, Vocal Entry & Downbeat Precision**:
+   - Read `work/audio-map.json`'s `vocalStructure`, `barsMs`, `strongBeatsMs`, `sections[]`, and `hitPoints` (`CHORUS_DROP`, `SECTION_HIT`, `QUIET_BREAK`).
+   - **Respect Vocal Entry (人声入歌锚点)**:
+     - The **Instrumental Intro (`0 .. firstLyricMs`)** belongs to atmosphere, world BG, brief hook flashes, and a single crisp **Title Card** (never put two redundant title cards back-to-back!).
+     - **NEVER launch Heroine #1's main character introduction card before the first sung lyric (`firstLyricMs`)!** Start Verse 1 character showcases or main narrative beats *on or after* the vocal entry downbeat.
+   - **Land Chorus (サビ) Cuts Strictly on Downbeats / Strong Beats (禁止奇怪的反拍)**:
+     - Snap major chorus transitions (`startMs`) to **Beat 1 (`barsMs`)** or **Beat 3 (`strongBeatsMs`)**—NOT arbitrary half-beats or beats 2 & 4 off-beats!
+     - Keep chorus `transitionIn.durationMs` snappy (`240–380ms`) so every reveal hits cleanly on the kick/downbeat without dragging into the next off-beat.
    - **Let acoustic energy drive cut speed and graphic density**:
      - When instruments thin out or pause (`QUIET_BREAK` / `drop-pause`), drop busy particles/fast grids immediately and let a clean frame breathe.
-     - When drums/chorus hit (`CHORUS_DROP` / `SECTION_HIT`), land a decisive visual change (a crisp cut, `slit-open` snap, `color-sweep`, `heart-open`, or `montage-flash`) right on the beat.
+     - When drums/chorus hit (`CHORUS_DROP` / `SECTION_HIT`), land a decisive visual change right on the downbeat.
    - **Follow lyric meaning when lyrics exist**: align key imagery (sky, rain, bells, smiles, farewell, hands) to the lines where the singer sings them.
 
-3. **Keep a Brief Concept Note (`work/concept.md` or `work/narrative-plan.md`)**:
-   - Before cutting, jot down 10–15 lines summarizing: (1) chosen archetype & visual motif, (2) asset grouping, (3) how the song's key turns/drops map to visual shifts. Keep it flexible—no rigid mandatory table required.
+3. **Visual Silhouette & Motion Restraint (拒绝“相册贴图感”与“滥用抖动弹跳”)**:
+   - **Avoid Photo-Album Overuse**: Anchor **55–70%+** of your PV in **Full-Bleed Cinematic** layouts (`full-cg`, `split-diptych`, `split-mosaic`, `manga-panels`, `character-versus`, `character-card` with `style: "feather"`, `parallax-stage`, `viewfinder-memory`, `shoji-reveal`, `stage-curtain`, `beat-quad`). Treat floating white-bordered **Framed / Photo-Card** layouts (`collage-stage`, `polaroid-scatter`, `ribbon-cross`, `magazine-cover`, `gallery-carousel`, `film-contact-wall`, `floating-cards-3d`) as occasional seasoning (`<= 30–35%` of shots, and never 3+ in a row).
+   - **No Constant Zoom Pumping / Throbbing**: Do NOT make every shot continuously pulse in-and-out (`camera.preset: "beat-pump"` or `beatPulse: true`). Reserve rhythmic zoom pulsing for rare accents (`<= 15–20%` of shots); let most shots move with smooth cinematic pans, gentle drifts, or crisp one-shot entrance snaps (`snap-in`, `drift-tilt`, `dolly-up`, `handheld-float`).
+   - **No Physical Bouncing on Standing Sprites**: Full-body standing sprites in `parallax-stage` should glide smoothly with horizontal parallax depth (NOT bounce vertically like rubber balls!). Reserve gentle hopping strictly for occasional `sd-parade` chibi moments.
+
+4. **Keep a Brief Concept Note (`work/concept.md` or `work/narrative-plan.md`)**:
+   - Before cutting, jot down 10–15 lines summarizing: (1) chosen archetype & visual motif, (2) exact vocal entry & chorus downbeats from `audio-map.json`, (3) asset grouping & silhouette balance. Keep it flexible—no rigid mandatory table required.
