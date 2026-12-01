@@ -1,0 +1,2475 @@
+/* ==========================================================================
+   Galgame PV Director v2 — Pure-CG Commercial Galgame Typography & 7 Era Themes
+   Zero SaaS pills, zero code slashes, feather-blended CGs, AE blur-tracking motion
+   ========================================================================== */
+
+:root {
+  --bg: #faf6f0;
+  --ink: #2a2124;
+  --accent: #9e2438;
+  --secondary: #c5a059;
+  --shot-accent: var(--accent);
+
+  /* Authentic Japanese / Chinese Galgame Font Stacks (Diverse Weights & Silhouettes) */
+  --font-mincho-light: "Yu Mincho", "HGPMinchoB", "BIZ UDMincho", "SimSun", Georgia, serif;
+  --font-mincho: "HGPMinchoB", "Yu Mincho Demibold", "BIZ UDMincho", "SimSun", Georgia, serif;
+  --font-mincho-heavy: "HGPMinchoE", "HGSMinchoE", "Yu Mincho Demibold", "SimSun", Georgia, serif;
+  --font-brush: "HGPGyoshotai", "HGSeikaishotaiPRO", "KaiTi", serif;
+  --font-kyokasho: "HGPKyokashotai", "HGSeikaishotaiPRO", "KaiTi", serif;
+  --font-pop-moe: "HGPSoeiKakupoptai", "HGMaruGothicMPRO", "Microsoft YaHei", sans-serif;
+  --font-maru: "HGMaruGothicMPRO", "Yu Gothic Bold", "Microsoft YaHei", sans-serif;
+  --font-gothic-heavy: "HGSoeiKakugothicUB", "Yu Gothic Bold", "Microsoft YaHei", sans-serif;
+  --font-gothic: "Yu Gothic Medium", "BIZ UDPGothic", "Microsoft YaHei", sans-serif;
+  --font-script: "Edwardian Script ITC", "French Script MT", "Vivaldi", Georgia, serif;
+  --font-classic-en: "Baskerville Old Face", "Palatino Linotype", "Goudy Old Style", Georgia, serif;
+  --font-modern-en: "Franklin Gothic Heavy", "Century Gothic", "Bodoni MT", sans-serif;
+
+  /* Dynamic Custom Font Slots (populated automatically from storyboard.json meta.fonts) */
+  --slot-title: var(--theme-title-font, var(--font-mincho-heavy));
+  --slot-name: var(--theme-name-font, var(--font-mincho-heavy));
+  --slot-body: var(--theme-body-font, var(--font-mincho));
+  --slot-latin: var(--theme-latin-font, var(--font-classic-en));
+  --slot-lyric: var(--theme-lyric-font, var(--font-mincho));
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #060709;
+  overflow: hidden;
+  font-family: var(--font-mincho);
+  -webkit-font-smoothing: antialiased;
+}
+
+#viewport-shell {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.stage {
+  width: 1920px;
+  height: 1080px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  transform-origin: center center;
+  user-select: none;
+}
+
+/* ==========================================================================
+   7 Authentic Pure-CG / Sprite Galgame Themes
+   ========================================================================== */
+
+/* 1. Taisho Romance & Sakura (樱色之云＊绯色之恋 / 千之刃涛) — Rich Retro Heavy Mincho */
+.theme-taisho-sakura {
+  --bg: #faf3e8;
+  --ink: #2c1a22;
+  --accent: #a6263d;
+  --secondary: #c59b52;
+  --theme-title-font: var(--font-mincho-heavy);
+  --theme-name-font: var(--font-mincho-heavy);
+  --theme-body-font: var(--font-mincho);
+  --theme-latin-font: var(--font-classic-en);
+  --theme-lyric-font: var(--font-mincho);
+}
+
+/* 2. 2010s Pure-CG Moe (Saga Planets / Palette 纯白交响曲 / SMEE) — Chunky Pop / Rounded */
+.theme-pure-moe-2010s,
+.theme-moe-2010s {
+  --bg: #fffcf8;
+  --ink: #3c2f3b;
+  --accent: #eb6d93;
+  --secondary: #68b8e8;
+  --theme-title-font: var(--font-pop-moe);
+  --theme-name-font: var(--font-maru);
+  --theme-body-font: var(--font-maru);
+  --theme-latin-font: var(--font-modern-en);
+  --theme-lyric-font: var(--font-maru);
+}
+
+/* 3. 2010s Urban Fantasy / Stylish Graphic (9-nine- / 近月 / Rewrite) — Ultra-Bold Gothic */
+.theme-urban-cyber-2010s {
+  --bg: #0e1320;
+  --ink: #f4f6fb;
+  --accent: #3d9df6;
+  --secondary: #e85874;
+  --theme-title-font: var(--font-gothic-heavy);
+  --theme-name-font: var(--font-gothic-heavy);
+  --theme-body-font: var(--font-gothic);
+  --theme-latin-font: var(--font-modern-en);
+  --theme-lyric-font: var(--font-gothic);
+}
+
+/* 4. 2000s Suspense / Sound Novel (寒蝉 / 海猫 / 月姬 / 命运石之门 / 壳之少女) — Stark Heavy Mincho */
+.theme-suspense-2000s {
+  --bg: #08080b;
+  --ink: #efe9df;
+  --accent: #b82535;
+  --secondary: #9c8f7d;
+  --theme-title-font: var(--font-mincho-heavy);
+  --theme-name-font: var(--font-mincho-heavy);
+  --theme-body-font: var(--font-mincho);
+  --theme-latin-font: var(--font-classic-en);
+  --theme-lyric-font: var(--font-mincho);
+}
+
+/* 5. 2000s Melancholy / Nakige & Classic ED (CLANNAD / AIR / 白色相簿2) — Warm Balanced Mincho */
+.theme-melancholy-2000s {
+  --bg: #101722;
+  --ink: #f6f8fc;
+  --accent: #82b5e6;
+  --secondary: #e8c78d;
+  --theme-title-font: var(--font-mincho);
+  --theme-name-font: var(--font-mincho);
+  --theme-body-font: var(--font-kyokasho);
+  --theme-latin-font: var(--font-classic-en);
+  --theme-lyric-font: var(--font-mincho-light);
+}
+
+/* 6. Painterly Literary / Art Gallery (樱之诗 / 樱之刻 / Innocent Grey) — Calligraphic Serif */
+.theme-painterly-art {
+  --bg: #f4eee4;
+  --ink: #222938;
+  --accent: #b0463b;
+  --secondary: #8c7a5b;
+  --theme-title-font: var(--font-brush);
+  --theme-name-font: var(--font-mincho-heavy);
+  --theme-body-font: var(--font-mincho);
+  --theme-latin-font: var(--font-classic-en);
+  --theme-lyric-font: var(--font-mincho);
+}
+
+/* 7. 2020s Cinematic Air & Restraint (ATRI / Summer Pockets / GINKA / 星空列车) — Crisp Medium Gothic/Mincho */
+.theme-cinematic-2020s,
+.theme-editorial-2020s {
+  --bg: #f4f3ef;
+  --ink: #1d222c;
+  --accent: #3b86d6;
+  --secondary: #8b94a3;
+  --theme-title-font: var(--font-mincho);
+  --theme-name-font: var(--font-gothic);
+  --theme-body-font: var(--font-gothic);
+  --theme-latin-font: var(--font-classic-en);
+  --theme-lyric-font: var(--font-gothic);
+}
+
+/* 8. Sweet Pastel Pop / Rom-Com Moe (らぶらぶシスターズ / 千恋*万花 / 星光咖啡馆) */
+.theme-sweet-pastel-pop {
+  --bg: #fff6fa;
+  --ink: #47283b;
+  --accent: #ff5c93;
+  --secondary: #4ecdc4;
+  --theme-title-font: var(--font-pop-moe);
+  --theme-name-font: var(--font-maru);
+  --theme-body-font: var(--font-maru);
+  --theme-latin-font: var(--font-modern-en);
+  --theme-lyric-font: var(--font-maru);
+}
+
+/* 9. Gothic Crimson / Dark Fantasy (月姬 / Fate / 魔夜 / 美少女万华镜) */
+.theme-gothic-crimson {
+  --bg: #09070d;
+  --ink: #f5efe6;
+  --accent: #c91f37;
+  --secondary: #d4af37;
+  --theme-title-font: var(--font-mincho-heavy);
+  --theme-name-font: var(--font-mincho-heavy);
+  --theme-body-font: var(--font-mincho);
+  --theme-latin-font: var(--font-classic-en);
+  --theme-lyric-font: var(--font-mincho);
+}
+
+/* 10. Summer Azure / Island Sky & Sea (Summer Pockets / AIR / 苍彼 / ISLAND) */
+.theme-summer-azure {
+  --bg: #eef7ff;
+  --ink: #19314d;
+  --accent: #1d8cf8;
+  --secondary: #ffb703;
+  --theme-title-font: var(--font-mincho);
+  --theme-name-font: var(--font-maru);
+  --theme-body-font: var(--font-gothic);
+  --theme-latin-font: var(--font-classic-en);
+  --theme-lyric-font: var(--font-gothic);
+}
+
+/* 11. Retro Y2K / Early 2000s Digital Collage (2000-2005 Leaf / Navel / minori) */
+.theme-retro-y2k-2000s {
+  --bg: #eef2f7;
+  --ink: #182235;
+  --accent: #2563eb;
+  --secondary: #06b6d4;
+  --theme-title-font: var(--font-gothic-heavy);
+  --theme-name-font: var(--font-gothic-heavy);
+  --theme-body-font: var(--font-gothic);
+  --theme-latin-font: var(--font-modern-en);
+  --theme-lyric-font: var(--font-gothic);
+}
+
+/* 12. Wafu Crimson / Japanese Shrine & Sakura Snow (千之刃涛 / 和风神怪) */
+.theme-wafu-crimson {
+  --bg: #120d10;
+  --ink: #f7efe5;
+  --accent: #d63230;
+  --secondary: #dfb862;
+  --theme-title-font: var(--font-brush);
+  --theme-name-font: var(--font-mincho-heavy);
+  --theme-body-font: var(--font-mincho);
+  --theme-latin-font: var(--font-classic-en);
+  --theme-lyric-font: var(--font-mincho);
+}
+
+/* ==========================================================================
+   Shot Layer & Base Media
+   ========================================================================== */
+
+.shot-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: opacity, transform, clip-path, filter;
+}
+
+.shot-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--shot-bg, var(--bg));
+}
+
+.media-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.media-img.fit-contain {
+  object-fit: contain;
+}
+
+/* Non-destructive Color Grading */
+.filter-none { filter: none; }
+.filter-retro-warm { filter: sepia(0.16) saturate(1.06) contrast(1.03) brightness(1.02); }
+.filter-retro-cool { filter: saturate(0.76) contrast(1.1) brightness(0.95) hue-rotate(-6deg); }
+.filter-suspense-noir { filter: saturate(0.42) contrast(1.22) brightness(0.84); }
+.filter-crimson-tint { filter: grayscale(0.42) contrast(1.24) brightness(0.86) sepia(0.32) hue-rotate(-48deg) saturate(1.85); }
+.filter-moe-vivid { filter: saturate(1.12) contrast(1.02) brightness(1.05); }
+.filter-summer-air { filter: saturate(1.1) contrast(1.02) brightness(1.06) hue-rotate(-2deg); }
+.filter-nostalgic-fade { filter: sepia(0.24) saturate(0.82) contrast(0.94) brightness(1.05); }
+.filter-taisho-glow { filter: sepia(0.18) saturate(1.14) contrast(1.06) brightness(1.02); }
+.filter-mono-high-contrast { filter: grayscale(1) contrast(1.34) brightness(0.92); }
+.filter-duotone-blue { filter: grayscale(1) sepia(0.62) hue-rotate(175deg) saturate(2.0) contrast(1.1) brightness(0.92); }
+.filter-duotone-red { filter: grayscale(1) sepia(0.72) hue-rotate(-45deg) saturate(2.4) contrast(1.14) brightness(0.86); }
+.filter-duotone-pink { filter: grayscale(1) sepia(0.52) hue-rotate(295deg) saturate(1.9) contrast(1.03) brightness(1.06); }
+
+/* Subtle natural edge gradients (never boxy scrims) */
+.scrim-feather-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 10, 14, 0.44) 0%, rgba(8, 10, 14, 0.1) 26%, transparent 54%);
+  pointer-events: none;
+}
+
+.scrim-feather-right {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, rgba(8, 10, 14, 0.5) 0%, rgba(8, 10, 14, 0.14) 24%, transparent 48%);
+  pointer-events: none;
+}
+
+.scrim-feather-left {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(8, 10, 14, 0.5) 0%, rgba(8, 10, 14, 0.14) 24%, transparent 48%);
+  pointer-events: none;
+}
+
+/* Ornamental SVG Flourish Divider (replaces boxy bars/pills) */
+.ornament-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 22px auto;
+  width: 340px;
+}
+
+.ornament-rule.align-left {
+  margin-left: 0;
+  justify-content: flex-start;
+}
+
+.ornament-rule-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--shot-accent), transparent);
+}
+
+.ornament-rule.align-left .ornament-rule-line:first-child {
+  flex: 0 0 28px;
+  background: var(--shot-accent);
+}
+
+.ornament-rule.align-left .ornament-rule-line:last-child {
+  background: linear-gradient(90deg, var(--shot-accent), transparent);
+}
+
+.ornament-diamond {
+  width: 8px;
+  height: 8px;
+  background: var(--shot-accent);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Layout 2: title-card (Refined Literary / Taisho / Moe / Vertical Poster)
+   ========================================================================== */
+
+.title-card-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title-card-bg {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  filter: blur(8px) brightness(0.48) saturate(0.92);
+}
+
+.theme-taisho-sakura .title-card-bg,
+.theme-pure-moe-2010s .title-card-bg,
+.theme-moe-2010s .title-card-bg,
+.theme-painterly-art .title-card-bg,
+.theme-cinematic-2020s .title-card-bg,
+.theme-editorial-2020s .title-card-bg {
+  filter: blur(7px) brightness(1.06) saturate(0.92);
+  opacity: 0.24;
+}
+
+.title-card-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(255, 252, 247, 0.72) 0%, rgba(255, 252, 247, 0.22) 72%, transparent 100%);
+  pointer-events: none;
+}
+
+.theme-suspense-2000s .title-card-veil,
+.theme-melancholy-2000s .title-card-veil,
+.theme-urban-cyber-2010s .title-card-veil {
+  background: radial-gradient(ellipse at center, rgba(8, 10, 15, 0.35) 0%, rgba(8, 10, 15, 0.75) 100%);
+}
+
+.title-card-content {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  max-width: 1520px;
+  padding: 56px 96px;
+}
+
+.title-card-content.variant-editorial-left {
+  text-align: left;
+  width: 100%;
+  padding: 0 165px;
+}
+
+.title-card-content.variant-vertical-jp {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 54px;
+  text-align: right;
+}
+
+.title-vertical-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  max-width: 560px;
+}
+
+.title-vertical-rule {
+  width: 1px;
+  height: 300px;
+  background: linear-gradient(to bottom, transparent, var(--shot-accent), transparent);
+  transform-origin: center center;
+}
+
+/* Taisho / Classic Calligraphy Eyebrow (no plastic pills!) */
+.title-eyebrow {
+  font-family: var(--font-script);
+  font-size: 46px;
+  font-weight: 400;
+  color: var(--shot-accent);
+  margin-bottom: 10px;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+}
+
+.theme-urban-cyber-2010s .title-eyebrow,
+.theme-suspense-2000s .title-eyebrow,
+.theme-cinematic-2020s .title-eyebrow,
+.theme-editorial-2020s .title-eyebrow {
+  font-family: var(--font-classic-en);
+  font-style: italic;
+  font-size: 24px;
+  letter-spacing: 0.24em;
+  margin-bottom: 20px;
+}
+
+.title-main {
+  font-family: var(--slot-title);
+  font-size: 98px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.22;
+  color: var(--ink);
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.14);
+}
+
+.theme-taisho-sakura .title-main {
+  font-family: var(--slot-title);
+  color: #361721;
+  text-shadow: 0 3px 18px rgba(255, 248, 240, 0.92);
+}
+
+.theme-pure-moe-2010s .title-main,
+.theme-moe-2010s .title-main {
+  font-family: var(--slot-title);
+  font-size: 102px;
+  color: #462d3e;
+  letter-spacing: 0.1em;
+  text-shadow:
+    -3px -3px 0 rgba(255, 255, 255, 0.96),
+     3px -3px 0 rgba(255, 255, 255, 0.96),
+    -3px  3px 0 rgba(255, 255, 255, 0.96),
+     3px  3px 0 rgba(255, 255, 255, 0.96),
+     0 8px 24px rgba(235, 109, 147, 0.3);
+}
+
+.theme-suspense-2000s .title-main,
+.theme-melancholy-2000s .title-main,
+.theme-urban-cyber-2010s .title-main {
+  text-shadow: 0 4px 32px rgba(0, 0, 0, 0.72);
+}
+
+.title-main .title-lead {
+  font-size: 1.18em;
+  color: var(--shot-accent);
+}
+
+.title-card-content.variant-vertical-jp .title-main {
+  writing-mode: vertical-rl;
+  font-size: 72px;
+  letter-spacing: 0.22em;
+  max-height: 860px;
+}
+
+.title-sub {
+  font-family: var(--font-classic-en);
+  font-style: italic;
+  font-size: 27px;
+  letter-spacing: 0.18em;
+  opacity: 0.84;
+}
+
+.title-footer {
+  margin-top: 42px;
+  font-family: var(--font-mincho-light);
+  font-size: 17px;
+  letter-spacing: 0.3em;
+  opacity: 0.65;
+}
+
+/* ==========================================================================
+   Layout 3: cinematic-strip (Widescreen Band or Framed Gallery)
+   ========================================================================== */
+
+.strip-bg-blur {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  filter: blur(26px) brightness(0.32) saturate(0.72);
+}
+
+.theme-taisho-sakura .strip-bg-blur,
+.theme-pure-moe-2010s .strip-bg-blur,
+.theme-moe-2010s .strip-bg-blur,
+.theme-painterly-art .strip-bg-blur,
+.theme-cinematic-2020s .strip-bg-blur,
+.theme-editorial-2020s .strip-bg-blur {
+  opacity: 0.14;
+  filter: blur(22px) saturate(0.65);
+}
+
+.strip-ghost-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-script);
+  font-size: 240px;
+  font-weight: 400;
+  white-space: nowrap;
+  color: var(--shot-accent);
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.theme-cinematic-2020s .strip-ghost-text,
+.theme-editorial-2020s .strip-ghost-text,
+.theme-urban-cyber-2010s .strip-ghost-text {
+  font-family: var(--font-classic-en);
+  font-style: italic;
+  font-size: 184px;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  opacity: 0.055;
+}
+
+.strip-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.45);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.32);
+  z-index: 2;
+}
+
+.strip-frame {
+  position: absolute;
+  left: 11%;
+  right: 11%;
+  top: 13%;
+  bottom: 18%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+  z-index: 2;
+}
+
+.theme-taisho-sakura .strip-frame,
+.theme-painterly-art .strip-frame {
+  border: 1px solid var(--secondary);
+  outline: 1px solid rgba(197, 155, 82, 0.38);
+  outline-offset: 8px;
+}
+
+.theme-cinematic-2020s .strip-frame,
+.theme-editorial-2020s .strip-frame {
+  border: 1px solid rgba(29, 34, 44, 0.16);
+}
+
+.strip-caption-block {
+  position: absolute;
+  left: 11%;
+  right: 11%;
+  bottom: 7.5%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  z-index: 4;
+}
+
+.strip-caption-main {
+  font-family: var(--font-mincho-light);
+  font-size: 32px;
+  letter-spacing: 0.22em;
+  color: var(--ink);
+}
+
+.strip-caption-sub {
+  font-family: var(--font-classic-en);
+  font-style: italic;
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--shot-accent);
+}
+
+/* ==========================================================================
+   Layout 4 & 5: split-diptych & split-triptych
+   ========================================================================== */
+
+.split-container {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+}
+
+.split-panel {
+  position: absolute;
+  overflow: hidden;
+}
+
+/* Refined minimal watermark label (no dark pill box!) */
+.split-label {
+  position: absolute;
+  top: 34px;
+  left: 40px;
+  font-family: var(--font-classic-en);
+  font-style: italic;
+  font-size: 24px;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78);
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  z-index: 5;
+}
+
+.split-divider-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  margin-left: -1.5px;
+  background: rgba(255, 255, 255, 0.92);
+  z-index: 6;
+}
+
+.split-divider-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  background: rgba(255, 255, 255, 0.92);
+  z-index: 6;
+}
+
+.split-diagonal-line {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* ==========================================================================
+   Layout 6: character-card — FEATHER-BLENDED PURE-CG GALGAME SHOWCASE
+   Zero SaaS boxes, authentic Ruby + Enlarged Initial + Script Name + CV
+   ========================================================================== */
+
+.char-card-root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--shot-bg, var(--bg));
+}
+
+.char-bg-pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Feather-masked CG stage occupying 62% width and melting cleanly before typography starts */
+.char-cg-stage {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 62%;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.char-cg-stage.align-left {
+  left: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 54%, rgba(0,0,0,0.45) 75%, transparent 98%);
+  mask-image: linear-gradient(to right, #000 0%, #000 54%, rgba(0,0,0,0.45) 75%, transparent 98%);
+}
+
+.char-cg-stage.align-right {
+  right: 0;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 54%, rgba(0,0,0,0.45) 75%, transparent 98%);
+  mask-image: linear-gradient(to left, #000 0%, #000 54%, rgba(0,0,0,0.45) 75%, transparent 98%);
+}
+
+/* Optional angled accent sash for pure-moe-2010s & urban-cyber-2010s */
+.char-soft-sash {
+  position: absolute;
+  top: -12%;
+  bottom: -12%;
+  width: 24%;
+  transform: skewX(-14deg);
+  background: linear-gradient(to bottom, transparent, var(--shot-accent), transparent);
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.char-thin-sash-line {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  width: 1px;
+  transform: skewX(-14deg);
+  background: linear-gradient(to bottom, transparent 5%, var(--shot-accent) 30%, var(--shot-accent) 70%, transparent 95%);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Monumental faint script / serif watermark behind typography */
+.char-ghost-romaji {
+  position: absolute;
+  font-family: var(--font-script);
+  font-size: 196px;
+  font-weight: 400;
+  white-space: nowrap;
+  color: var(--shot-accent);
+  opacity: 0.11;
+  pointer-events: none;
+  z-index: 3;
+  line-height: 1;
+}
+
+.char-variant-urban-cyber-2010s .char-ghost-romaji,
+.char-variant-cinematic-2020s .char-ghost-romaji,
+.char-variant-suspense-2000s .char-ghost-romaji {
+  font-family: var(--font-classic-en);
+  font-style: italic;
+  font-size: 148px;
+  letter-spacing: 0.08em;
+  opacity: 0.075;
+}
+
+/* Character Typography Block (Direct, airy, unboxed!) */
+.char-info-block {
+  position: absolute;
+  top: 50%;
+  width: 39%;
+  transform: translateY(-50%);
+  z-index: 6;
+}
+
+.char-info-block.pos-right {
+  right: 5.5%;
+  text-align: left;
+}
+
+.char-info-block.pos-left {
+  left: 5.5%;
+  text-align: left;
+}
+
+.char-epigraph {
+  font-family: var(--font-mincho-light);
+  font-size: 19px;
+  letter-spacing: 0.34em;
+  color: var(--shot-accent);
+  margin-bottom: 18px;
+  opacity: 0.9;
+}
+
+.char-ruby {
+  font-family: var(--font-mincho-light);
+  font-size: 18px;
+  letter-spacing: 0.38em;
+  color: var(--ink);
+  opacity: 0.66;
+  margin-bottom: 6px;
+}
+
+.char-name-display {
+  font-family: var(--slot-name);
+  font-size: 90px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+.char-variant-pure-moe-2010s .char-name-display,
+.char-variant-moe-2010s .char-name-display {
+  font-family: var(--slot-name);
+  font-size: 92px;
+  letter-spacing: 0.08em;
+}
+
+.char-name-display .name-initial {
+  font-size: 1.22em;
+  color: var(--shot-accent);
+  font-weight: 800;
+}
+
+.char-romaji-script {
+  font-family: var(--slot-latin);
+  font-style: italic;
+  font-size: 32px;
+  letter-spacing: 0.14em;
+  color: var(--shot-accent);
+  margin-top: 10px;
+  line-height: 1.15;
+  opacity: 0.9;
+}
+
+.char-variant-urban-cyber-2010s .char-romaji-script,
+.char-variant-cinematic-2020s .char-romaji-script,
+.char-variant-suspense-2000s .char-romaji-script {
+  font-family: var(--slot-latin);
+  font-style: italic;
+  font-size: 26px;
+  letter-spacing: 0.18em;
+  margin-top: 10px;
+}
+
+.char-cv-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+  margin-bottom: 34px;
+}
+
+.char-cv-line {
+  width: 56px;
+  height: 1px;
+  background: var(--shot-accent);
+  opacity: 0.72;
+}
+
+.char-cv-text {
+  font-family: var(--font-mincho-light);
+  font-size: 21px;
+  letter-spacing: 0.22em;
+  color: var(--ink);
+  opacity: 0.8;
+}
+
+.char-cv-text .cv-prefix {
+  font-family: var(--font-classic-en);
+  font-style: italic;
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: var(--shot-accent);
+  margin-right: 10px;
+}
+
+/* Unboxed poetic character quote */
+.char-quote-clean {
+  font-family: var(--font-mincho-light);
+  font-size: 28px;
+  line-height: 1.85;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  opacity: 0.92;
+  padding-top: 4px;
+  max-width: 660px;
+}
+
+.char-variant-pure-moe-2010s .char-quote-clean,
+.char-variant-moe-2010s .char-quote-clean {
+  font-family: var(--font-kyokasho);
+  font-size: 30px;
+  line-height: 1.75;
+}
+
+/* Vertical quote option for Taisho / Suspense / Painterly */
+.char-quote-vertical {
+  position: absolute;
+  top: 118px;
+  bottom: 128px;
+  writing-mode: vertical-rl;
+  font-family: var(--font-mincho-light);
+  font-size: 30px;
+  letter-spacing: 0.24em;
+  line-height: 1.7;
+  color: var(--ink);
+  opacity: 0.88;
+  display: flex;
+  justify-content: center;
+  z-index: 6;
+}
+
+/* Taisho decorative floral/diamond backdrop pattern */
+.pattern-taisho-seigaiha {
+  background-image:
+    radial-gradient(circle at 0 0, transparent 22px, rgba(197, 155, 82, 0.09) 23px, transparent 24px),
+    radial-gradient(circle at 28px 28px, rgba(166, 38, 61, 0.05) 1.5px, transparent 1.5px);
+  background-size: 56px 56px;
+}
+
+.pattern-moe-air {
+  background-image:
+    radial-gradient(circle at 86% 22%, rgba(235, 109, 147, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 18% 82%, rgba(104, 184, 232, 0.12) 0%, transparent 40%);
+}
+
+/* ==========================================================================
+   Layout 7: polaroid-scatter (Authentic Vintage Print)
+   ========================================================================== */
+
+.polaroid-bg {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  filter: blur(18px) brightness(0.45) saturate(0.72);
+}
+
+.theme-taisho-sakura .polaroid-bg,
+.theme-pure-moe-2010s .polaroid-bg,
+.theme-painterly-art .polaroid-bg,
+.theme-cinematic-2020s .polaroid-bg {
+  opacity: 0.22;
+  filter: blur(16px) brightness(1.06);
+}
+
+.polaroid-card {
+  position: absolute;
+  width: 680px;
+  background: #faf7f0;
+  padding: 20px 20px 78px 20px;
+  box-shadow: 0 28px 66px rgba(0, 0, 0, 0.44), 0 1px 4px rgba(0, 0, 0, 0.16);
+  transform-origin: center center;
+  z-index: 4;
+}
+
+.polaroid-photo-wrap {
+  width: 100%;
+  height: 410px;
+  overflow: hidden;
+  background: #14161a;
+  position: relative;
+}
+
+.polaroid-caption {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 22px;
+  font-family: var(--font-kyokasho);
+  font-size: 25px;
+  letter-spacing: 0.14em;
+  color: #322c2a;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+/* ==========================================================================
+   Layout 8: lyric-interlude (Poetic Breather / Dramatic Beat Drop)
+   ========================================================================== */
+
+.interlude-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 160px;
+}
+
+.interlude-bg {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  object-fit: cover;
+  opacity: 0.2;
+  filter: blur(12px) contrast(1.08);
+}
+
+.interlude-text {
+  position: relative;
+  z-index: 3;
+  font-family: var(--slot-title);
+  font-size: 72px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--ink);
+}
+
+.interlude-text .accent-word {
+  color: var(--shot-accent);
+  font-weight: 700;
+}
+
+.interlude-text.style-vertical-stark {
+  writing-mode: vertical-rl;
+  font-size: 64px;
+  letter-spacing: 0.28em;
+  max-height: 820px;
+}
+
+/* Soft translucent silk ribbon instead of harsh block */
+.interlude-text.style-moe-ribbon {
+  font-family: var(--font-kyokasho);
+  color: #462d3e;
+  padding: 22px 72px;
+  border-top: 1px solid var(--shot-accent);
+  border-bottom: 1px solid var(--shot-accent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.78) 18%, rgba(255, 255, 255, 0.78) 82%, transparent);
+}
+
+.interlude-sub {
+  position: relative;
+  z-index: 3;
+  margin-top: 24px;
+  font-family: var(--font-classic-en);
+  font-style: italic;
+  font-size: 24px;
+  letter-spacing: 0.16em;
+  color: var(--shot-accent);
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   Layout 9: montage-flash
+   ========================================================================== */
+
+.montage-badge {
+  position: absolute;
+  bottom: 112px;
+  right: 96px;
+  font-family: var(--font-classic-en);
+  font-style: italic;
+  font-size: 26px;
+  letter-spacing: 0.2em;
+  color: #ffffff;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.85);
+  z-index: 6;
+}
+
+/* ==========================================================================
+   Layout 10: ed-credits (Classic Galgame Ending)
+   ========================================================================== */
+
+.ed-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 84px 96px;
+  gap: 76px;
+  background: var(--bg);
+}
+
+.ed-left-col {
+  flex: 0 0 58%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 3;
+}
+
+.ed-slide-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34);
+}
+
+.theme-taisho-sakura .ed-slide-frame,
+.theme-pure-moe-2010s .ed-slide-frame,
+.theme-painterly-art .ed-slide-frame,
+.theme-cinematic-2020s .ed-slide-frame {
+  background: #ffffff;
+  border: 1px solid rgba(120, 100, 80, 0.26);
+  box-shadow: 0 18px 46px rgba(25, 20, 18, 0.1);
+}
+
+.ed-slide-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.ed-slide-caption {
+  font-family: var(--font-mincho-light);
+  font-size: 21px;
+  letter-spacing: 0.22em;
+  opacity: 0.78;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ed-right-col {
+  flex: 1;
+  height: 820px;
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  z-index: 3;
+}
+
+.ed-roll-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.ed-section {
+  margin-bottom: 58px;
+}
+
+.ed-section-heading {
+  font-family: var(--font-classic-en);
+  font-style: italic;
+  font-size: 22px;
+  letter-spacing: 0.24em;
+  color: var(--shot-accent);
+  margin-bottom: 22px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(160, 150, 140, 0.28);
+}
+
+.ed-credit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px;
+  font-family: var(--font-mincho-light);
+  font-size: 25px;
+  letter-spacing: 0.14em;
+}
+
+.ed-credit-role {
+  opacity: 0.7;
+  font-size: 20px;
+}
+
+.ed-credit-name {
+  font-family: var(--font-mincho);
+  font-weight: 500;
+}
+
+.ed-end-message {
+  margin-top: 96px;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: 56px;
+  color: var(--shot-accent);
+  opacity: 0.92;
+}
+
+/* ==========================================================================
+   Layout 11–14: High-Design 2D Motion Graphics Layouts (v3)
+   slit-open | filmstrip-scroll | collage-stage | beat-quad
+   ========================================================================== */
+
+/* Animated Graphic Pattern Backdrops (Zero static dead space!) */
+.gfx-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--shot-bg, var(--bg));
+  z-index: 0;
+}
+
+.gfx-pat-stripes {
+  position: absolute;
+  inset: -120px;
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--shot-accent) 11%, transparent) 0px,
+    color-mix(in srgb, var(--shot-accent) 11%, transparent) 28px,
+    transparent 28px,
+    transparent 64px
+  );
+  will-change: transform;
+}
+
+.gfx-pat-polka {
+  position: absolute;
+  inset: -120px;
+  background-image: radial-gradient(color-mix(in srgb, var(--shot-accent) 20%, transparent) 6px, transparent 6px);
+  background-size: 56px 56px;
+  will-change: transform;
+}
+
+.gfx-pat-grid {
+  position: absolute;
+  inset: -120px;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--shot-accent) 13%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--shot-accent) 13%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  will-change: transform;
+}
+
+.gfx-pat-sunburst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2600px;
+  height: 2600px;
+  margin-left: -1300px;
+  margin-top: -1300px;
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--shot-accent) 9%, transparent) 0deg 12deg,
+    transparent 12deg 24deg
+  );
+  will-change: transform;
+}
+
+.gfx-pat-checker {
+  position: absolute;
+  inset: -120px;
+  background-image:
+    linear-gradient(45deg, color-mix(in srgb, var(--shot-accent) 9%, transparent) 25%, transparent 25%),
+    linear-gradient(-45deg, color-mix(in srgb, var(--shot-accent) 9%, transparent) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, color-mix(in srgb, var(--shot-accent) 9%, transparent) 75%),
+    linear-gradient(-45deg, transparent 75%, color-mix(in srgb, var(--shot-accent) 9%, transparent) 75%);
+  background-size: 80px 80px;
+  background-position: 0 0, 0 40px, 40px -40px, -40px 0;
+  will-change: transform;
+}
+
+.gfx-pat-diamonds-bg {
+  position: absolute;
+  inset: -120px;
+  background-image:
+    linear-gradient(135deg, color-mix(in srgb, var(--shot-accent) 12%, transparent) 2px, transparent 2px),
+    linear-gradient(225deg, color-mix(in srgb, var(--shot-accent) 12%, transparent) 2px, transparent 2px);
+  background-size: 56px 56px;
+  will-change: transform;
+}
+
+.gfx-pat-waves {
+  position: absolute;
+  inset: -120px;
+  background-image:
+    radial-gradient(circle at 28px 28px, transparent 18px, color-mix(in srgb, var(--shot-accent) 13%, transparent) 19px, color-mix(in srgb, var(--shot-accent) 13%, transparent) 21px, transparent 22px),
+    radial-gradient(circle at 0 0, transparent 18px, color-mix(in srgb, var(--secondary) 14%, transparent) 19px, color-mix(in srgb, var(--secondary) 14%, transparent) 21px, transparent 22px);
+  background-size: 56px 56px;
+  will-change: transform;
+}
+
+.gfx-pat-hearts-bg {
+  position: absolute;
+  inset: -120px;
+  background-image:
+    radial-gradient(circle at 24px 24px, color-mix(in srgb, var(--shot-accent) 16%, transparent) 7px, transparent 8px),
+    radial-gradient(circle at 34px 24px, color-mix(in srgb, var(--shot-accent) 16%, transparent) 7px, transparent 8px),
+    radial-gradient(circle at 29px 30px, color-mix(in srgb, var(--shot-accent) 16%, transparent) 6px, transparent 7px);
+  background-size: 76px 76px;
+  will-change: transform;
+}
+
+.gfx-ribbon {
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  height: 140px;
+  background: color-mix(in srgb, var(--shot-accent) 18%, transparent);
+  border-top: 2px solid color-mix(in srgb, var(--shot-accent) 55%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--shot-accent) 55%, transparent);
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Layout 11: slit-open (Cinema slit framing eyes -> snaps open to full CG on beat!) */
+.slit-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  will-change: clip-path;
+}
+
+.slit-rule-top,
+.slit-rule-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--shot-accent) 65%, transparent);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Layout 12: filmstrip-scroll (Continuous horizontal framed CG reel over moving graphic pattern) */
+.filmstrip-track-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 610px;
+  margin-top: -305px;
+  z-index: 3;
+  overflow: visible;
+}
+
+.filmstrip-rail-top,
+.filmstrip-rail-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background: repeating-linear-gradient(
+    to right,
+    color-mix(in srgb, var(--shot-accent) 72%, #111) 0px,
+    color-mix(in srgb, var(--shot-accent) 72%, #111) 24px,
+    rgba(255, 255, 255, 0.85) 24px,
+    rgba(255, 255, 255, 0.85) 48px
+  );
+  opacity: 0.72;
+  z-index: 4;
+}
+.filmstrip-rail-top { top: -32px; }
+.filmstrip-rail-bottom { bottom: -32px; }
+
+.filmstrip-track {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  height: 100%;
+  will-change: transform;
+}
+
+.filmstrip-card {
+  flex: 0 0 940px;
+  height: 550px;
+  background: #ffffff;
+  padding: 12px;
+  box-shadow: 0 22px 52px rgba(20, 14, 24, 0.24);
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-suspense-2000s .filmstrip-card,
+.theme-urban-cyber-2010s .filmstrip-card,
+.theme-melancholy-2000s .filmstrip-card {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+}
+
+.filmstrip-card-inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Layout 13: collage-stage (Dynamic multi-CG magazine/pop graphic collage with staggered flying cards) */
+.collage-card {
+  position: absolute;
+  background: #ffffff;
+  padding: 12px;
+  box-shadow: 14px 14px 0 color-mix(in srgb, var(--shot-accent) 42%, transparent), 0 22px 48px rgba(20, 14, 28, 0.22);
+  overflow: hidden;
+  z-index: 4;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.theme-suspense-2000s .collage-card,
+.theme-urban-cyber-2010s .collage-card {
+  background: #141926;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: 12px 12px 0 color-mix(in srgb, var(--shot-accent) 48%, transparent), 0 22px 56px rgba(0, 0, 0, 0.55);
+}
+
+.collage-card-inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Layout 14: beat-quad (4-panel beat-synced grid popping in on beats 1-2-3-4) */
+.quad-grid {
+  position: absolute;
+  inset: 0;
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 18px;
+  background: var(--shot-bg, var(--bg));
+  z-index: 2;
+}
+
+.quad-cell {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  will-change: transform, opacity, clip-path;
+}
+
+/* Layout 15: parallax-stage (Clean BG + Graphic Ribbon + Layered Transparent Sprites / SD Chibis) */
+.parallax-bg-wrap {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.parallax-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+}
+
+.parallax-bg-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, color-mix(in srgb, var(--shot-accent) 16%, transparent) 0%, transparent 55%, rgba(0, 0, 0, 0.22) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.parallax-actor {
+  position: absolute;
+  bottom: 0;
+  transform-origin: bottom center;
+  z-index: 4;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.parallax-actor img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.parallax-actor.with-silhouette img {
+  filter: drop-shadow(16px 8px 0 color-mix(in srgb, var(--shot-accent) 52%, transparent)) drop-shadow(0 16px 28px rgba(0, 0, 0, 0.25));
+}
+
+/* Layout 16: sd-parade (Rhythmic hopping SD Chibi / Q-version Character Parade over Graphic Stage) */
+.sd-stage-lane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 13%;
+  height: 76%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.sd-ground-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 19%;
+  background: color-mix(in srgb, var(--shot-accent) 16%, var(--shot-bg, var(--bg)));
+  border-top: 3px solid color-mix(in srgb, var(--shot-accent) 68%, #ffffff);
+  z-index: 2;
+}
+
+.sd-chibi {
+  position: absolute;
+  bottom: 0;
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+}
+
+.sd-chibi img {
+  display: block;
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 18px rgba(30, 18, 36, 0.22));
+}
+
+/* ==========================================================================
+   v4 Commercial AE Motion Graphics Primitives
+   Spinning SVG Crests | Kinetic Marquee Bands | Light Glint Sweep | SD Stickers
+   ========================================================================== */
+
+.gfx-crest-svg {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform;
+}
+
+.gfx-marquee-band {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+  white-space: nowrap;
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, var(--shot-accent) 42%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--shot-accent) 42%, transparent);
+  background: color-mix(in srgb, var(--shot-accent) 9%, transparent);
+}
+
+.gfx-marquee-track {
+  display: inline-block;
+  font-family: var(--slot-latin, var(--font-classic-en));
+  font-style: italic;
+  font-size: 26px;
+  letter-spacing: 0.28em;
+  color: var(--shot-accent);
+  opacity: 0.62;
+  will-change: transform;
+}
+
+.gfx-light-sweep {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  width: 340px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+  transform: skewX(-22deg);
+  pointer-events: none;
+  z-index: 15;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+/* Graphic-frame alternative for character-card (punchy commercial 2010s/2020s showcase) */
+.char-graphic-frame {
+  position: absolute;
+  top: 11%;
+  bottom: 12%;
+  width: 46%;
+  background: #ffffff;
+  padding: 14px;
+  box-shadow: 20px 20px 0 color-mix(in srgb, var(--shot-accent) 48%, transparent), 0 26px 56px rgba(25, 16, 36, 0.2);
+  z-index: 4;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.char-graphic-frame.align-left { left: 5.5%; }
+.char-graphic-frame.align-right { right: 5.5%; }
+
+.theme-suspense-2000s .char-graphic-frame,
+.theme-urban-cyber-2010s .char-graphic-frame {
+  background: #141926;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.char-graphic-frame-inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* SD Parade Sticker Medallions (makes non-transparent square SD CGs look adorable & designed!) */
+.sd-chibi.shape-circle {
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 10px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--shot-accent) 65%, #ffffff), 0 16px 32px rgba(30, 16, 40, 0.22);
+  overflow: hidden;
+}
+
+.sd-chibi.shape-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: none;
+}
+
+.sd-chibi.shape-rounded {
+  aspect-ratio: 1 / 1;
+  border-radius: 26px;
+  background: #ffffff;
+  padding: 10px;
+  box-shadow: 10px 10px 0 color-mix(in srgb, var(--shot-accent) 45%, transparent), 0 16px 28px rgba(30, 16, 40, 0.18);
+  overflow: hidden;
+}
+
+.sd-chibi.shape-rounded img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+  filter: none;
+}
+
+/* ==========================================================================
+   Layouts 17–24: v5 Commercial Preset Arsenal
+   magazine-cover | clockwork-reveal | ribbon-cross | film-contact-wall
+   duotone-pop | petal-window | lyric-kinetic | gallery-carousel
+   ========================================================================== */
+
+/* Layout 17: magazine-cover (Glossy tilted fashion/moe magazine cover showcase) */
+.mag-page {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 720px;
+  height: 920px;
+  background: #ffffff;
+  padding: 24px 24px 36px 24px;
+  box-shadow: 24px 24px 0 color-mix(in srgb, var(--shot-accent) 44%, transparent), 0 32px 72px rgba(24, 16, 36, 0.28);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  will-change: transform, opacity;
+}
+
+.mag-masthead {
+  font-family: var(--font-modern-en);
+  font-size: 74px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 0.92;
+  color: var(--shot-accent);
+  text-align: center;
+  margin-bottom: 14px;
+  border-bottom: 3px solid var(--shot-accent);
+  padding-bottom: 10px;
+}
+
+.mag-photo-box {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #14161e;
+}
+
+.mag-headline-overlay {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  right: 22px;
+  z-index: 3;
+}
+
+.mag-cover-name {
+  font-family: var(--slot-name);
+  font-size: 58px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.08em;
+  text-shadow:
+    -2px -2px 0 var(--shot-accent),
+     2px -2px 0 var(--shot-accent),
+    -2px  2px 0 var(--shot-accent),
+     2px  2px 0 var(--shot-accent),
+     0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.mag-cover-sub {
+  font-family: var(--slot-latin);
+  font-style: italic;
+  font-size: 24px;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  margin-top: 4px;
+}
+
+.mag-side-callout {
+  position: absolute;
+  top: 50%;
+  width: 440px;
+  transform: translateY(-50%);
+  z-index: 4;
+}
+
+.mag-side-callout.side-right { right: 5%; text-align: left; }
+.mag-side-callout.side-left { left: 5%; text-align: right; }
+
+.mag-issue {
+  font-family: var(--slot-latin);
+  font-style: italic;
+  font-size: 28px;
+  color: var(--shot-accent);
+  letter-spacing: 0.14em;
+}
+
+.mag-side-title {
+  font-family: var(--slot-title);
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 12px;
+  line-height: 1.25;
+}
+
+/* Layout 18: clockwork-reveal (Taisho / Suspense / Gothic spinning clockface & gears) */
+.clock-bg-cg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.clock-svg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.clock-aperture {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  will-change: clip-path;
+}
+
+/* Layout 19: ribbon-cross (X-crossing dynamic graphic ribbons cradling main & inset CGs) */
+.rc-band-a,
+.rc-band-b {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  height: 170px;
+  top: 50%;
+  margin-top: -85px;
+  z-index: 2;
+  will-change: transform;
+}
+
+.rc-band-a {
+  background: color-mix(in srgb, var(--shot-accent) 26%, transparent);
+  border-top: 3px solid color-mix(in srgb, var(--shot-accent) 75%, #fff);
+  border-bottom: 3px solid color-mix(in srgb, var(--shot-accent) 75%, #fff);
+}
+
+.rc-band-b {
+  background: color-mix(in srgb, var(--secondary) 24%, transparent);
+  border-top: 2px solid color-mix(in srgb, var(--secondary) 75%, #fff);
+  border-bottom: 2px solid color-mix(in srgb, var(--secondary) 75%, #fff);
+}
+
+.rc-center-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1040px;
+  height: 600px;
+  background: #ffffff;
+  padding: 14px;
+  box-shadow: 22px 22px 0 color-mix(in srgb, var(--shot-accent) 45%, transparent), 0 28px 64px rgba(20, 12, 30, 0.28);
+  z-index: 5;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.rc-inset-card {
+  position: absolute;
+  width: 380px;
+  height: 230px;
+  background: #ffffff;
+  padding: 9px;
+  box-shadow: 12px 12px 0 color-mix(in srgb, var(--secondary) 48%, transparent), 0 18px 36px rgba(20, 12, 30, 0.22);
+  z-index: 6;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+/* Layout 20: film-contact-wall (Tilted 3x2 drifting multi-CG memory wall with spotlight tile) */
+.fcw-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2260px;
+  height: 1320px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 28px;
+  padding: 36px;
+  z-index: 3;
+  will-change: transform;
+}
+
+.fcw-tile {
+  background: #ffffff;
+  padding: 12px;
+  box-shadow: 0 18px 42px rgba(15, 10, 24, 0.26);
+  overflow: hidden;
+  position: relative;
+  will-change: transform, opacity, filter;
+}
+
+.fcw-tile-inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Layout 21: duotone-pop (Duotone full-screen backdrop + crisp full-color graphic cutout slice) */
+.dp-bg-layer {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.dp-tint-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--shot-accent);
+  mix-blend-mode: color;
+  opacity: 0.72;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.dp-dim-veil {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--shot-accent) 26%, rgba(12, 14, 24, 0.42));
+  z-index: 2;
+  pointer-events: none;
+}
+
+.dp-color-window {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1220px;
+  height: 660px;
+  background: #ffffff;
+  padding: 14px;
+  box-shadow: 24px 24px 0 var(--shot-accent), 0 32px 72px rgba(0, 0, 0, 0.42);
+  z-index: 5;
+  overflow: hidden;
+  will-change: transform, clip-path, opacity;
+}
+
+.dp-color-window-inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Layout 22: petal-window (Ornate Circular Moon-Window or Gothic Arch Window) */
+.pw-window-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 780px;
+  height: 780px;
+  z-index: 4;
+  will-change: transform, opacity;
+}
+
+.pw-window-wrap.shape-arch {
+  width: 700px;
+  height: 860px;
+}
+
+.pw-window-clip {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  border-radius: 50%;
+  border: 6px solid #ffffff;
+  box-shadow:
+    0 0 0 2px var(--secondary),
+    0 0 0 14px color-mix(in srgb, var(--shot-accent) 18%, transparent),
+    0 28px 68px rgba(24, 14, 24, 0.28);
+}
+
+.pw-window-wrap.shape-arch .pw-window-clip {
+  border-radius: 360px 360px 18px 18px;
+}
+
+.pw-side-title {
+  position: absolute;
+  top: 50%;
+  right: 8%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-family: var(--slot-title);
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--ink);
+  z-index: 5;
+}
+
+/* Layout 23: lyric-kinetic (Multi-line beat-staggered kinetic MV typography) */
+.lk-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 80px 140px;
+  z-index: 5;
+}
+
+.lk-line {
+  font-family: var(--slot-title);
+  font-size: 62px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  text-align: center;
+  will-change: transform, opacity, filter;
+}
+
+.lk-line.is-hero {
+  font-size: 92px;
+  color: var(--shot-accent);
+  text-shadow:
+    -3px -3px 0 rgba(255, 255, 255, 0.92),
+     3px -3px 0 rgba(255, 255, 255, 0.92),
+    -3px  3px 0 rgba(255, 255, 255, 0.92),
+     3px  3px 0 rgba(255, 255, 255, 0.92),
+     0 10px 28px rgba(0, 0, 0, 0.18);
+}
+
+.theme-suspense-2000s .lk-line.is-hero,
+.theme-gothic-crimson .lk-line.is-hero,
+.theme-urban-cyber-2010s .lk-line.is-hero,
+.theme-wafu-crimson .lk-line.is-hero {
+  text-shadow: 0 6px 32px rgba(0, 0, 0, 0.78);
+}
+
+/* Layout 24: gallery-carousel (3-card pseudo-3D depth showcase carousel) */
+.gc-card {
+  position: absolute;
+  top: 50%;
+  width: 900px;
+  height: 540px;
+  background: #ffffff;
+  padding: 14px;
+  box-shadow: 0 28px 68px rgba(20, 14, 30, 0.28);
+  overflow: hidden;
+  will-change: transform, opacity, filter;
+}
+
+.gc-card-inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Multi-band graphic color-sweep & shutter-bars transition container */
+.transition-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.tfx-band {
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  width: 135%;
+  transform: skewX(-14deg);
+}
+
+/* ==========================================================================
+   Floating Text Layers (Unboxed, Literary, Authentic Galgame)
+   ========================================================================== */
+
+.text-layer {
+  position: absolute;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.tl-vertical-serif-quote {
+  top: 110px;
+  bottom: 110px;
+  writing-mode: vertical-rl;
+  font-family: var(--font-mincho-light);
+  font-size: 38px;
+  letter-spacing: 0.22em;
+  line-height: 1.6;
+  color: #ffffff;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.82), 0 0 6px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.tl-vertical-serif-quote.pos-right { right: 114px; }
+.tl-vertical-serif-quote.pos-left { left: 114px; }
+.tl-vertical-serif-quote.pos-center { left: 50%; transform: translateX(-50%); }
+
+.tl-vertical-serif-quote .tl-sub {
+  font-family: var(--font-classic-en);
+  font-style: italic;
+  font-size: 17px;
+  letter-spacing: 0.2em;
+  color: var(--secondary);
+  opacity: 0.92;
+}
+
+/* Refined editorial caption — pure typography + hairline, zero callout box! */
+.tl-editorial-caption {
+  color: #ffffff;
+  max-width: 820px;
+  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.85);
+}
+
+.tl-editorial-caption.pos-bottom-left { left: 108px; bottom: 132px; }
+.tl-editorial-caption.pos-bottom-right { right: 108px; bottom: 132px; text-align: right; }
+.tl-editorial-caption.pos-top-left { left: 108px; top: 112px; }
+.tl-editorial-caption.pos-top-right { right: 108px; top: 112px; text-align: right; }
+
+.tl-editorial-caption .tl-sub {
+  font-family: var(--font-classic-en);
+  font-style: italic;
+  font-size: 19px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: 10px;
+}
+
+.tl-editorial-caption .tl-main {
+  font-family: var(--font-mincho-light);
+  font-size: 38px;
+  letter-spacing: 0.18em;
+  line-height: 1.45;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+/* Soft poetic moe overlay — delicate white-halo Kyokasho text + flourish underline, zero plastic sticker */
+.tl-moe-tag {
+  max-width: 840px;
+}
+
+.tl-moe-tag.pos-bottom-left { left: 104px; bottom: 134px; }
+.tl-moe-tag.pos-bottom-right { right: 104px; bottom: 134px; text-align: right; }
+.tl-moe-tag.pos-top-right { right: 104px; top: 108px; text-align: right; }
+.tl-moe-tag.pos-top-left { left: 104px; top: 108px; }
+
+.tl-moe-tag .tl-main {
+  font-family: var(--font-kyokasho);
+  font-size: 40px;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  text-shadow:
+    0 2px 14px rgba(180, 62, 102, 0.72),
+    0 0 6px rgba(60, 28, 44, 0.65);
+}
+
+.tl-moe-tag .tl-sub {
+  font-family: var(--font-script);
+  font-size: 34px;
+  color: rgba(255, 245, 248, 0.96);
+  text-shadow: 0 2px 12px rgba(140, 40, 76, 0.65);
+  margin-top: 2px;
+}
+
+.tl-kinetic-word {
+  font-family: var(--font-mincho-light);
+  font-size: 62px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  color: #ffffff;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.76);
+}
+
+.tl-kinetic-word.pos-center { left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; }
+.tl-kinetic-word.pos-bottom-left { left: 108px; bottom: 138px; }
+
+/* Authentic Galgame Staff Credit (Delicate Japanese double-line, zero code feel) */
+.staff-badge {
+  position: absolute;
+  z-index: 13;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.staff-badge.pos-bottom-right { right: 98px; bottom: 118px; text-align: right; }
+.staff-badge.pos-bottom-left { left: 98px; bottom: 118px; text-align: left; }
+.staff-badge.pos-top-left { left: 98px; top: 102px; text-align: left; }
+.staff-badge.pos-top-right { right: 98px; top: 102px; text-align: right; }
+
+.staff-role {
+  font-family: var(--font-mincho-light);
+  font-size: 16px;
+  letter-spacing: 0.34em;
+  color: rgba(255, 255, 255, 0.84);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+.staff-name {
+  font-family: var(--slot-name);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #ffffff;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.88);
+}
+
+.theme-taisho-sakura .layout-title-card .staff-name,
+.theme-taisho-sakura .layout-character-card .staff-name,
+.theme-pure-moe-2010s .layout-title-card .staff-name,
+.theme-pure-moe-2010s .layout-character-card .staff-name,
+.theme-painterly-art .layout-title-card .staff-name,
+.theme-painterly-art .layout-character-card .staff-name,
+.theme-cinematic-2020s .layout-title-card .staff-name,
+.theme-cinematic-2020s .layout-character-card .staff-name {
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.theme-taisho-sakura .layout-title-card .staff-role,
+.theme-taisho-sakura .layout-character-card .staff-role,
+.theme-pure-moe-2010s .layout-title-card .staff-role,
+.theme-pure-moe-2010s .layout-character-card .staff-role,
+.theme-painterly-art .layout-title-card .staff-role,
+.theme-painterly-art .layout-character-card .staff-role,
+.theme-cinematic-2020s .layout-title-card .staff-role,
+.theme-cinematic-2020s .layout-character-card .staff-role {
+  color: var(--shot-accent);
+  text-shadow: none;
+}
+
+/* ==========================================================================
+   Authentic Galgame OP/ED Lyrics (Restrained Mincho / Kyokasho, Horizontal or Vertical)
+   ========================================================================== */
+
+.lyric-bar {
+  position: absolute;
+  z-index: 26;
+  pointer-events: none;
+}
+
+.lyric-bar.pos-bottom-center {
+  left: 0;
+  right: 0;
+  bottom: 48px;
+  text-align: center;
+  padding: 0 140px;
+}
+
+.lyric-bar.pos-bottom-left {
+  left: 96px;
+  bottom: 52px;
+  text-align: left;
+}
+
+.lyric-bar.pos-bottom-right {
+  right: 96px;
+  bottom: 52px;
+  text-align: right;
+}
+
+.lyric-bar.pos-vertical-right {
+  right: 66px;
+  top: 96px;
+  bottom: 96px;
+  writing-mode: vertical-rl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lyric-bar.pos-vertical-left {
+  left: 66px;
+  top: 96px;
+  bottom: 96px;
+  writing-mode: vertical-rl;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lyric-main {
+  font-family: var(--slot-lyric);
+  font-size: 31px;
+  letter-spacing: 0.18em;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.88), 0 0 4px rgba(0, 0, 0, 0.72);
+}
+
+.theme-pure-moe-2010s .lyric-main,
+.theme-moe-2010s .lyric-main {
+  font-family: var(--slot-lyric);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+  text-shadow:
+    -2px -2px 0 rgba(190, 74, 114, 0.82),
+     2px -2px 0 rgba(190, 74, 114, 0.82),
+    -2px  2px 0 rgba(190, 74, 114, 0.82),
+     2px  2px 0 rgba(190, 74, 114, 0.82),
+     0 3px 12px rgba(100, 35, 62, 0.42);
+}
+
+.theme-taisho-sakura .lyric-main {
+  font-family: var(--slot-lyric);
+  font-size: 30px;
+  letter-spacing: 0.18em;
+  color: #fffaf2;
+  text-shadow:
+    0 2px 12px rgba(82, 18, 34, 0.85),
+    0 0 4px rgba(48, 12, 22, 0.8);
+}
+
+.lyric-sub {
+  margin-top: 6px;
+  font-family: var(--font-classic-en);
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.84);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.86);
+}
+
+/* ==========================================================================
+   FX Canvas, Global Overlays & Vintage SVG Frames
+   ========================================================================== */
+
+#fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.global-overlays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 24;
+}
+
+.ov-letterbox-235::before,
+.ov-letterbox-235::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 102px;
+  background: #050507;
+}
+.ov-letterbox-235::before { top: 0; }
+.ov-letterbox-235::after { bottom: 0; }
+
+.ov-letterbox-wide::before,
+.ov-letterbox-wide::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 62px;
+  background: #06070a;
+}
+.ov-letterbox-wide::before { top: 0; }
+.ov-letterbox-wide::after { bottom: 0; }
+
+.ov-gallery-mat {
+  position: absolute;
+  inset: 0;
+  border: 26px solid #f4f3ef;
+  box-shadow: inset 0 0 0 1px rgba(29, 34, 44, 0.14);
+}
+
+.ov-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 56%, rgba(4, 6, 10, 0.5) 100%);
+}
+
+.ov-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.12) 3px,
+    rgba(0, 0, 0, 0.12) 4px
+  );
+  opacity: 0.55;
+}
+
+.ov-halftone-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.32) 1.4px, transparent 1.4px);
+  background-size: 22px 22px;
+  opacity: 0.2;
+}
+
+.ov-diagonal-stripes {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 10px,
+    transparent 10px,
+    transparent 34px
+  );
+}
+
+.ov-light-leak {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(255, 218, 175, 0.24) 0%, transparent 44%),
+    radial-gradient(circle at 90% 84%, rgba(255, 178, 198, 0.18) 0%, transparent 40%);
+  mix-blend-mode: screen;
+}
+
+.ov-film-sprockets::before,
+.ov-film-sprockets::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 42px;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      #06070a 0px,
+      #06070a 18px,
+      rgba(255, 255, 255, 0.2) 18px,
+      rgba(255, 255, 255, 0.2) 44px,
+      #06070a 44px,
+      #06070a 72px
+    );
+  opacity: 0.68;
+}
+.ov-film-sprockets::before { left: 0; }
+.ov-film-sprockets::after { right: 0; }
+
+/* New SVG Ornamental Overlays */
+.ov-svg-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.transition-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0;
+}
+
+/* ==========================================================================
+   Interactive Controls (Hidden in ?render=1 mode)
+   ========================================================================== */
+
+body.render-mode .player-controls {
+  display: none !important;
+}
+
+.player-controls {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(14, 17, 24, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  color: #f0f2f8;
+  padding: 10px 18px;
+  border-radius: 999px;
+  z-index: 100;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+}
+
+.player-controls button {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.player-controls button:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+#scrub {
+  width: 340px;
+  accent-color: #eb6d93;
+}
+
+#shot-readout {
+  color: #9aa7bc;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

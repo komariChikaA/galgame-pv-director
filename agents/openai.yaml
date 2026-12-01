@@ -1,0 +1,4 @@
+interface:
+  display_name: "Galgame PV Director"
+  short_description: "Direct and render retro & modern Galgame OP/ED PVs from original CGs"
+  default_prompt: "Use $galgame-pv-director to direct and render a beat-synced Galgame OP/ED PV from my CGs, sprites, and music."

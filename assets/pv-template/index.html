@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galgame PV Player</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="presets-v6.css" />
+</head>
+<body>
+  <div id="viewport-shell">
+    <div id="stage" class="stage theme-editorial-2020s">
+      <!-- Double-buffered shot layers for deterministic composited transitions -->
+      <div id="shot-prev" class="shot-layer"></div>
+      <div id="shot-curr" class="shot-layer"></div>
+
+      <!-- Deterministic particle & analog grain canvas -->
+      <canvas id="fx-canvas" width="1920" height="1080"></canvas>
+
+      <!-- Global overlays (letterbox, mat, scanlines, viewfinder, light leak, vignette) -->
+      <div id="global-overlays" class="global-overlays"></div>
+
+      <!-- Synchronized lyric bar -->
+      <div id="lyric-bar" class="lyric-bar"></div>
+
+      <!-- Full-frame flash / dip / chromatic transition overlay -->
+      <div id="transition-fx" class="transition-fx"></div>
+    </div>
+  </div>
+
+  <!-- Interactive preview controls (automatically hidden when ?render=1) -->
+  <div id="player-controls" class="player-controls">
+    <button id="btn-play" type="button" title="Space">▶ Play</button>
+    <button id="btn-prev" type="button" title="Prev Shot">⏮</button>
+    <button id="btn-next" type="button" title="Next Shot">⏭</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0" step="10" />
+    <span id="time-readout">00:00.00 / 00:00.00</span>
+    <span id="shot-readout">—</span>
+  </div>
+
+  <audio id="pv-audio" preload="auto"></audio>
+  <script src="storyboard-inline.js"></script>
+  <script src="presets-v6.js"></script>
+  <script src="engine.js"></script>
+</body>
+</html>

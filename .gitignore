@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+
+# Node
+node_modules/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Generated project artifacts & local commercial fonts
+work/
+output/
+*.mp4
+*.mkv
+*.wav
+*.mp3
+*.flac
+assets/fonts/*.ttf
+assets/fonts/*.otf
+assets/fonts/*.ttc
+assets/fonts/*.woff
+assets/fonts/*.woff2
